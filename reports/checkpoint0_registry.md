@@ -4,30 +4,31 @@
 
 ## Rows per group and keep decision
 
-| group | ? | n | y |
-|---|---|---|---|
-| 1 | 19 | 94 | 248 |
-| 2 | 0 | 16 | 9 |
-| 3 | 41 | 393 | 445 |
-| 4 | 0 | 7134 | 0 |
-| dead | 0 | 137 | 0 |
-| drop | 0 | 564 | 0 |
-| unassigned | 40 | 0 | 0 |
+| group | n | y |
+|---|---|---|
+| 1 | 100 | 261 |
+| 2 | 16 | 9 |
+| 3 | 449 | 430 |
+| 4 | 7174 | 0 |
+| dead | 137 | 0 |
+| drop | 564 | 0 |
 
 ## Kept stats per model (unique canonical names)
 
 | model | endpoint_group | unique stats |
 |---|---|---|
-| game | 1 | 82 |
-| game | 3 | 162 |
+| both | 1 | 5 |
+| both | 3 | 37 |
+| game | 1 | 77 |
+| game | 3 | 126 |
 | player | 1 | 96 |
-| player | 3 | 161 |
+| player | 3 | 162 |
 
 GP and MIN in snapshot rows are kept as denominators (to turn season totals into rates) and are counted above.
 
 ## Keep list: model = game
 
-- **group 1 / team / BoxScoreAdvancedV3 / default**: `off_rating`, `def_rating`, `net_rating`, `ast_pct`, `ast_to`, `ast_ratio`, `oreb_pct`, `dreb_pct`, `reb_pct`, `efg_pct`, `ts_pct`, `pace`, `poss`, `pie`
+- **group 1 / team / BoxScoreAdvancedV3 / default**: `ast_pct`, `ast_to`, `ast_ratio`, `oreb_pct`, `dreb_pct`, `reb_pct`, `efg_pct`, `ts_pct`, `pie`
 - **group 1 / team / BoxScoreFourFactorsV3 / default**: `fta_rate`, `tm_tov_pct`, `opp_efg_pct`, `opp_fta_rate`, `opp_tov_pct`, `opp_oreb_pct`
 - **group 1 / team / BoxScoreMiscV3 / default**: `pts_off_tov`, `pts_2nd_chance`, `pts_fb`, `pts_paint`, `opp_pts_off_tov`, `opp_pts_2nd_chance`, `opp_pts_fb`, `opp_pts_paint`, `blka`, `pfd`
 - **group 1 / team / BoxScorePlayerTrackV3 / default**: `dist_miles`, `oreb_chances`, `dreb_chances`, `reb_chances`, `touches`, `secondary_ast`, `ft_ast`, `passes_made`, `contested_fgm`, `contested_fga`, `contested_fg_pct`, `uncontested_fgm`, `uncontested_fga`, `uncontested_fg_pct`, `def_rim_fgm`, `def_rim_fga`, `def_rim_fg_pct`
@@ -36,7 +37,6 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - **group 1 / team_starters_bench / BoxScoreTraditionalV3 / default**: `min`, `fgm`, `fga`, `fg_pct`, `fg3m`, `fg3a`, `fg3_pct`, `ftm`, `fta`, `ft_pct`, `oreb`, `dreb`, `reb`, `ast`, `stl`, `blk`, `tov`, `pf`, `pts`
 - **group 3 / team / LeagueDashPtStats / Team / CatchShoot**: `gp`, `min`, `catch_shoot_fgm`, `catch_shoot_fga`, `catch_shoot_fg_pct`, `catch_shoot_pts`, `catch_shoot_fg3m`, `catch_shoot_fg3a`, `catch_shoot_fg3_pct`, `catch_shoot_efg_pct`
 - **group 3 / team / LeagueDashPtStats / Team / Drives**: `gp`, `min`, `drives`, `drive_fgm`, `drive_fga`, `drive_fg_pct`, `drive_ftm`, `drive_fta`, `drive_ft_pct`, `drive_pts`, `drive_pts_pct`, `drive_passes`, `drive_passes_pct`, `drive_ast`, `drive_ast_pct`, `drive_tov`, `drive_tov_pct`, `drive_pf`, `drive_pf_pct`
-- **group 3 / team / LeagueDashPtStats / Team / Efficiency**: `gp`, `min`
 - **group 3 / team / LeagueDashPtStats / Team / ElbowTouch**: `gp`, `min`, `elbow_touch_fgm`, `elbow_touch_fga`, `elbow_touch_fg_pct`, `elbow_touch_ftm`, `elbow_touch_fta`, `elbow_touch_ft_pct`, `elbow_touch_pts`, `elbow_touch_pts_pct`, `elbow_touch_passes`, `elbow_touch_passes_pct`, `elbow_touch_ast`, `elbow_touch_ast_pct`, `elbow_touch_tov`, `elbow_touch_tov_pct`, `elbow_touch_fouls`, `elbow_touch_fouls_pct`
 - **group 3 / team / LeagueDashPtStats / Team / PaintTouch**: `gp`, `min`, `paint_touch_fgm`, `paint_touch_fga`, `paint_touch_fg_pct`, `paint_touch_ftm`, `paint_touch_fta`, `paint_touch_ft_pct`, `paint_touch_pts`, `paint_touch_pts_pct`, `paint_touch_passes`, `paint_touch_passes_pct`, `paint_touch_ast`, `paint_touch_ast_pct`, `paint_touch_tov`, `paint_touch_tov_pct`, `paint_touch_fouls`, `paint_touch_fouls_pct`
 - **group 3 / team / LeagueDashPtStats / Team / Passing**: `gp`, `min`, `passes_received`, `potential_ast`, `ast_pts_created`, `ast_adj`, `ast_to_pass_pct`, `ast_to_pass_pct_adj`
@@ -45,13 +45,6 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - **group 3 / team / LeagueDashPtStats / Team / PullUpShot**: `gp`, `min`, `pull_up_fgm`, `pull_up_fga`, `pull_up_fg_pct`, `pull_up_pts`, `pull_up_fg3m`, `pull_up_fg3a`, `pull_up_fg3_pct`, `pull_up_efg_pct`
 - **group 3 / team / LeagueDashPtStats / Team / Rebounding**: `gp`, `min`, `oreb_contest`, `oreb_uncontest`, `oreb_contest_pct`, `oreb_chance_pct`, `oreb_chance_defer`, `oreb_chance_pct_adj`, `avg_oreb_dist`, `dreb_contest`, `dreb_uncontest`, `dreb_contest_pct`, `dreb_chance_pct`, `dreb_chance_defer`, `dreb_chance_pct_adj`, `avg_dreb_dist`, `reb_contest`, `reb_uncontest`, `reb_contest_pct`, `reb_chance_pct`, `reb_chance_defer`, `reb_chance_pct_adj`, `avg_reb_dist`
 - **group 3 / team / LeagueDashPtStats / Team / SpeedDistance**: `gp`, `min`, `dist_miles_off`, `dist_miles_def`, `avg_speed`, `avg_speed_off`, `avg_speed_def`
-- **group 3 / team / LeagueDashPtTeamDefend / 2 Pointers**: `gp`, `dfd_fg2_freq`, `dfd_fg2m`, `dfd_fg2a`, `dfd_fg2_pct`, `dfd_ns_fg2_pct`, `dfd_fg2_pct_diff`
-- **group 3 / team / LeagueDashPtTeamDefend / 3 Pointers**: `gp`, `dfd_fg3_freq`, `dfd_fg3m`, `dfd_fg3a`, `dfd_fg3_pct`, `dfd_ns_fg3_pct`, `dfd_fg3_pct_diff`
-- **group 3 / team / LeagueDashPtTeamDefend / Greater Than 15Ft**: `gp`, `dfd_gt_15_freq`, `dfd_fgm_gt_15`, `dfd_fga_gt_15`, `dfd_gt_15_pct`, `dfd_ns_gt_15_pct`, `dfd_gt_15_pct_diff`
-- **group 3 / team / LeagueDashPtTeamDefend / Less Than 10Ft**: `gp`, `dfd_lt_10_freq`, `dfd_fgm_lt_10`, `dfd_fga_lt_10`, `dfd_lt_10_pct`, `dfd_ns_lt_10_pct`, `dfd_lt_10_pct_diff`
-- **group 3 / team / LeagueDashPtTeamDefend / Less Than 6Ft**: `gp`, `dfd_lt_06_freq`, `dfd_fgm_lt_06`, `dfd_fga_lt_06`, `dfd_lt_06_pct`, `dfd_ns_lt_06_pct`, `dfd_lt_06_pct_diff`
-- **group 3 / team / LeagueDashPtTeamDefend / Overall**: `gp`, `dfd_fg_freq`, `dfd_fgm`, `dfd_fga`, `dfd_fg_pct`, `dfd_ns_fg_pct`, `dfd_fg_pct_diff`
-- **group 3 / team / LeagueDashTeamStats / Base**: `gp`, `min`
 
 ## Keep list: model = player
 
@@ -61,8 +54,7 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - **group 1 / player / BoxScoreScoringV3 / default**: `pct_fga_2pt`, `pct_fga_3pt`, `pct_pts_2pt`, `pct_pts_2pt_mr`, `pct_pts_3pt`, `pct_pts_fb`, `pct_pts_ft`, `pct_pts_off_tov`, `pct_pts_paint`, `pct_ast_2pm`, `pct_uast_2pm`, `pct_ast_3pm`, `pct_uast_3pm`, `pct_ast_fgm`, `pct_uast_fgm`
 - **group 1 / player / BoxScoreTraditionalV3 / default**: `min`, `fgm`, `fga`, `fg_pct`, `fg3m`, `fg3a`, `fg3_pct`, `ftm`, `fta`, `ft_pct`, `oreb`, `dreb`, `reb`, `ast`, `stl`, `blk`, `tov`, `pf`, `pts`, `plus_minus`
 - **group 1 / player / BoxScoreUsageV3 / default**: `pct_fgm`, `pct_fga`, `pct_fg3m`, `pct_fg3a`, `pct_ftm`, `pct_fta`, `pct_oreb`, `pct_dreb`, `pct_reb`, `pct_ast`, `pct_tov`, `pct_stl`, `pct_blk`, `pct_blka`, `pct_pf`, `pct_pfd`, `pct_pts`
-- **group 3 / player / LeagueDashPlayerStats / Base**: `gp`, `min`
-- **group 3 / player / LeagueDashPlayerStats / Defense**: `gp`, `min`
+- **group 3 / player / LeagueDashPlayerStats / Defense**: `gp`, `min`, `def_ws`
 - **group 3 / player / LeagueDashPtDefend / 2 Pointers**: `gp`, `dfd_fg2_freq`, `dfd_fg2m`, `dfd_fg2a`, `dfd_fg2_pct`, `dfd_ns_fg2_pct`, `dfd_fg2_pct_diff`
 - **group 3 / player / LeagueDashPtDefend / 3 Pointers**: `gp`, `dfd_fg3_freq`, `dfd_fg3m`, `dfd_fg3a`, `dfd_fg3_pct`, `dfd_ns_fg3_pct`, `dfd_fg3_pct_diff`
 - **group 3 / player / LeagueDashPtDefend / Greater Than 15Ft**: `gp`, `dfd_gt_15_freq`, `dfd_fgm_gt_15`, `dfd_fga_gt_15`, `dfd_gt_15_pct`, `dfd_ns_gt_15_pct`, `dfd_gt_15_pct_diff`
@@ -71,7 +63,6 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - **group 3 / player / LeagueDashPtDefend / Overall**: `gp`, `dfd_fg_freq`, `dfd_fgm`, `dfd_fga`, `dfd_fg_pct`, `dfd_ns_fg_pct`, `dfd_fg_pct_diff`
 - **group 3 / player / LeagueDashPtStats / Player / CatchShoot**: `gp`, `min`, `catch_shoot_fgm`, `catch_shoot_fga`, `catch_shoot_fg_pct`, `catch_shoot_pts`, `catch_shoot_fg3m`, `catch_shoot_fg3a`, `catch_shoot_fg3_pct`, `catch_shoot_efg_pct`
 - **group 3 / player / LeagueDashPtStats / Player / Drives**: `gp`, `min`, `drives`, `drive_fgm`, `drive_fga`, `drive_fg_pct`, `drive_ftm`, `drive_fta`, `drive_ft_pct`, `drive_pts`, `drive_pts_pct`, `drive_passes`, `drive_passes_pct`, `drive_ast`, `drive_ast_pct`, `drive_tov`, `drive_tov_pct`, `drive_pf`, `drive_pf_pct`
-- **group 3 / player / LeagueDashPtStats / Player / Efficiency**: `gp`, `min`
 - **group 3 / player / LeagueDashPtStats / Player / ElbowTouch**: `gp`, `min`, `elbow_touch_fgm`, `elbow_touch_fga`, `elbow_touch_fg_pct`, `elbow_touch_ftm`, `elbow_touch_fta`, `elbow_touch_ft_pct`, `elbow_touch_pts`, `elbow_touch_pts_pct`, `elbow_touch_passes`, `elbow_touch_passes_pct`, `elbow_touch_ast`, `elbow_touch_ast_pct`, `elbow_touch_tov`, `elbow_touch_tov_pct`, `elbow_touch_fouls`, `elbow_touch_fouls_pct`
 - **group 3 / player / LeagueDashPtStats / Player / PaintTouch**: `gp`, `min`, `paint_touch_fgm`, `paint_touch_fga`, `paint_touch_fg_pct`, `paint_touch_ftm`, `paint_touch_fta`, `paint_touch_ft_pct`, `paint_touch_pts`, `paint_touch_pts_pct`, `paint_touch_passes`, `paint_touch_passes_pct`, `paint_touch_ast`, `paint_touch_ast_pct`, `paint_touch_tov`, `paint_touch_tov_pct`, `paint_touch_fouls`, `paint_touch_fouls_pct`
 - **group 3 / player / LeagueDashPtStats / Player / Passing**: `gp`, `min`, `passes_received`, `potential_ast`, `ast_pts_created`, `ast_adj`, `ast_to_pass_pct`, `ast_to_pass_pct_adj`
@@ -80,6 +71,16 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - **group 3 / player / LeagueDashPtStats / Player / PullUpShot**: `gp`, `min`, `pull_up_fgm`, `pull_up_fga`, `pull_up_fg_pct`, `pull_up_pts`, `pull_up_fg3m`, `pull_up_fg3a`, `pull_up_fg3_pct`, `pull_up_efg_pct`
 - **group 3 / player / LeagueDashPtStats / Player / Rebounding**: `gp`, `min`, `oreb_contest`, `oreb_uncontest`, `oreb_contest_pct`, `oreb_chance_pct`, `oreb_chance_defer`, `oreb_chance_pct_adj`, `avg_oreb_dist`, `dreb_contest`, `dreb_uncontest`, `dreb_contest_pct`, `dreb_chance_pct`, `dreb_chance_defer`, `dreb_chance_pct_adj`, `avg_dreb_dist`, `reb_contest`, `reb_uncontest`, `reb_contest_pct`, `reb_chance_pct`, `reb_chance_defer`, `reb_chance_pct_adj`, `avg_reb_dist`
 - **group 3 / player / LeagueDashPtStats / Player / SpeedDistance**: `gp`, `min`, `dist_miles_off`, `dist_miles_def`, `avg_speed_off`, `avg_speed_def`
+
+## Keep list: model = both
+
+- **group 1 / team / BoxScoreAdvancedV3 / default**: `off_rating`, `def_rating`, `net_rating`, `pace`, `poss`
+- **group 3 / team / LeagueDashPtTeamDefend / 2 Pointers**: `gp`, `dfd_fg2_freq`, `dfd_fg2m`, `dfd_fg2a`, `dfd_fg2_pct`, `dfd_ns_fg2_pct`, `dfd_fg2_pct_diff`
+- **group 3 / team / LeagueDashPtTeamDefend / 3 Pointers**: `gp`, `dfd_fg3_freq`, `dfd_fg3m`, `dfd_fg3a`, `dfd_fg3_pct`, `dfd_ns_fg3_pct`, `dfd_fg3_pct_diff`
+- **group 3 / team / LeagueDashPtTeamDefend / Greater Than 15Ft**: `gp`, `dfd_gt_15_freq`, `dfd_fgm_gt_15`, `dfd_fga_gt_15`, `dfd_gt_15_pct`, `dfd_ns_gt_15_pct`, `dfd_gt_15_pct_diff`
+- **group 3 / team / LeagueDashPtTeamDefend / Less Than 10Ft**: `gp`, `dfd_lt_10_freq`, `dfd_fgm_lt_10`, `dfd_fga_lt_10`, `dfd_lt_10_pct`, `dfd_ns_lt_10_pct`, `dfd_lt_10_pct_diff`
+- **group 3 / team / LeagueDashPtTeamDefend / Less Than 6Ft**: `gp`, `dfd_lt_06_freq`, `dfd_fgm_lt_06`, `dfd_fga_lt_06`, `dfd_lt_06_pct`, `dfd_ns_lt_06_pct`, `dfd_lt_06_pct_diff`
+- **group 3 / team / LeagueDashPtTeamDefend / Overall**: `gp`, `dfd_fg_freq`, `dfd_fgm`, `dfd_fga`, `dfd_fg_pct`, `dfd_ns_fg_pct`, `dfd_fg_pct_diff`
 
 ## Kept keys and labels
 
@@ -98,55 +99,15 @@ GP and MIN in snapshot rows are kept as denominators (to turn season totals into
 - `SHOT_ATTEMPTED_FLAG` → `shot_attempted_flag` (shot_event; used to build By Zone shot stats)
 - `SHOT_MADE_FLAG` → `shot_made_flag` (shot_event; used to build By Zone shot stats)
 - `GAME_DATE` → `game_date` (key)
+- `comment` → `comment` (label; label outside the drop-rule exceptions, but Phase 2 needs the DNP reason [user decision 2026-12-05])
+- `homeTeamId` → `home_team_id` (label; label outside the drop-rule exceptions, but home/away cross-check for the box scores [user decision 2026-12-05])
+- `awayTeamId` → `away_team_id` (label; label outside the drop-rule exceptions, but home/away cross-check for the box scores [user decision 2026-12-05])
+- `SEASON_ID` → `season_id` (label; label outside the drop-rule exceptions, but season label for the games table [user decision 2026-12-05])
+- `MATCHUP` → `matchup` (label; label outside the drop-rule exceptions, but Phase 2 derives home/away from MATCHUP [user decision 2026-12-05])
+- `WL` → `wl` (label; label outside the drop-rule exceptions, but game result; needed for targets and Elo [user decision 2026-12-05])
 
 ## Waiting for your decision (keep = ?)
 
-- **LeagueDashPlayerStats / Base**: `W`, `L`, `W_PCT`  
-  derivable from game results; recommend n
-- **LeagueDashPlayerStats / Base**: `DD2`  
-  double-doubles: derivable per game from box scores; recommend n
-- **LeagueDashPlayerStats / Base**: `TD3`  
-  triple-doubles: derivable per game from box scores; recommend n
-- **LeagueDashPlayerStats / Defense**: `DEF_WS`  
-  defensive win shares: no per-game equivalent; recommend y
-- **LeagueDashPlayerStats / Defense**: `DEF_WS_RAW`  
-  unscaled DEF_WS: recommend n if DEF_WS is kept
-- **LeagueDashPtDefend / 2 Pointers**: `G`  
-  G next to GP: meaning unclear (games defended?)
-- **LeagueDashPtStats / Player / Efficiency**: `EFF_FG_PCT`  
-  Likely effective FG% (would duplicate efg_pct) but not confirmed
-- **LeagueDashPtStats / Team / Efficiency**: `EFF_FG_PCT`  
-  Likely effective FG% (would duplicate efg_pct) but not confirmed
-- **LeagueDashPtTeamDefend / 2 Pointers**: `G`  
-  G next to GP: meaning unclear
-- **LeagueDashTeamPtShot / default**: `FGA_FREQUENCY`, `FG2A_FREQUENCY`, `FG2M`, `FG2A`, `FG2_PCT`, `FG3A_FREQUENCY`  
-  unfiltered = all shots, so it repeats box-score FGA/FG3A; its value is in range filters (dribbles, touch time, defender distance, shot clock), which are extra variants. Recommend n unless we add those
-- **LeagueDashTeamStats / Base**: `W`, `L`, `W_PCT`  
-  derivable from game results; recommend n
-- **LeagueDashTeamStats / Opponent**: `GP`, `OPP_FGM`, `OPP_FGA`, `OPP_FG_PCT`, `OPP_FG3M`, `OPP_FG3A`, `OPP_FG3_PCT`, `OPP_FTM`, `OPP_FTA`, `OPP_FT_PCT`, `OPP_OREB`, `OPP_DREB`, `OPP_REB`, `OPP_AST`, `OPP_TOV`, `OPP_STL`, `OPP_BLK`, `OPP_BLKA`, `OPP_PF`, `OPP_PFD`, `OPP_PTS`  
-  same numbers as the opponent's row in team_games, per game; recommend n
-- **ShotChartLeagueWide / default**: `GRID_TYPE`, `SHOT_ZONE_BASIC`, `SHOT_ZONE_AREA`, `SHOT_ZONE_RANGE`, `FGA`, `FGM`, `FG_PCT`  
-  endpoint not in the plan's section 4 table: which group?
-- **ShotChartLineupDetail / default**: `GRID_TYPE`, `GAME_ID`, `GAME_EVENT_ID`, `GROUP_ID`, `GROUP_NAME`, `PLAYER_ID`, `PLAYER_NAME`, `TEAM_ID`, `TEAM_NAME`, `PERIOD`, `MINUTES_REMAINING`, `SECONDS_REMAINING`, `EVENT_TYPE`, `ACTION_TYPE`, `SHOT_TYPE`, `SHOT_ZONE_BASIC`, `SHOT_ZONE_AREA`, `SHOT_ZONE_RANGE`, `SHOT_DISTANCE`, `LOC_X`, `LOC_Y`, `SHOT_ATTEMPTED_FLAG`, `SHOT_MADE_FLAG`, `GAME_DATE`, `HTM`, `VTM`, `FGA`, `FGM`, `FG_PCT`  
-  endpoint not in the plan's section 4 table: which group?
-- **BoxScoreTraditionalV3 / default**: `comment`  
-  label outside the drop-rule exceptions, but Phase 2 needs the DNP reason
-- **BoxScoreTraditionalV3 / default**: `homeTeamId`, `awayTeamId`  
-  label outside the drop-rule exceptions, but home/away cross-check for the box scores
-- **BoxScoreFourFactorsV3 / default**: `freeThrowAttemptRate`, `teamTurnoverPercentage`, `oppEffectiveFieldGoalPercentage`, `oppFreeThrowAttemptRate`, `oppTeamTurnoverPercentage`, `oppOffensiveReboundPercentage`  
-  Player-level four factors (incl. opp_*) look like team-while-on-court values; differ from player tov_ratio. Keep for player model?
-- **LeagueGameLog / T**: `SEASON_ID`  
-  label outside the drop-rule exceptions, but season label for the games table
-- **LeagueGameLog / T**: `MATCHUP`  
-  label outside the drop-rule exceptions, but Phase 2 derives home/away from MATCHUP
-- **LeagueGameLog / T**: `WL`  
-  label outside the drop-rule exceptions, but game result; needed for targets and Elo
-- **LeagueGameLog / P**: `SEASON_ID`  
-  label outside the drop-rule exceptions, but season label for the games table
-- **LeagueGameLog / P**: `MATCHUP`  
-  label outside the drop-rule exceptions, but Phase 2 derives home/away from MATCHUP
-- **LeagueGameLog / P**: `WL`  
-  label outside the drop-rule exceptions, but game result; needed for targets and Elo
 
 ## Canonical name mapping
 
@@ -313,6 +274,7 @@ Every raw name that maps to a different canonical name (alias = hand-written tab
 | tm_tov_pct | alias | teamTurnoverPercentage |
 | tov | alias | turnovers |
 | tov_ratio | alias | turnoverRatio |
+| tov_ratio | manual | TM_TOV_PCT |
 | ts_pct | alias | trueShootingPercentage |
 | uncontested_fg_pct | alias | uncontestedFieldGoalsPercentage |
 | uncontested_fga | alias | uncontestedFieldGoalsAttempted |
@@ -323,12 +285,14 @@ Every raw name that maps to a different canonical name (alias = hand-written tab
 
 | reason | rows |
 |---|---|
-| group 4: not collected in this task | 7134 |
-| duplicate of a preferred source | 449 |
+| group 4: not collected in this task | 7174 |
+| duplicate of a preferred source | 341 |
 | _RANK column | 279 |
 | identifier/label (not a join key) | 221 |
 | endpoint returns empty responses | 137 |
-| variant adds no stats beyond group 1 (not snapshotted) | 38 |
+| user decision 2026-12-05 | 106 |
+| variant adds no stats beyond group 1 (not snapshotted) | 54 |
+| derivable from game results [user decision 2026-12-05] | 48 |
 | overlapping version (E_* / sp_work_*) | 25 |
 | every value is 1.0 at team level (observed) | 19 |
 | stored in the raw shots table, not used for features | 13 |

@@ -39,7 +39,8 @@ GROUP = {
     "LeagueDashPlayerShotLocations": "4", "LeagueDashTeamShotLocations": "4",
     "TeamAndPlayersVsPlayers": "dead", "PlayerDashPtShotDefend": "dead",
     # not in the plan's section 4 table -> the user decides
-    "ShotChartLeagueWide": "unassigned", "ShotChartLineupDetail": "unassigned",
+    # not in the plan's section 4 table; user put them in group 4 on 2026-12-05
+    "ShotChartLeagueWide": "4", "ShotChartLineupDetail": "4",
 }
 SOURCE_PRIORITY = list(GROUP)  # earlier = preferred when deduplicating
 VARIANT_PRIORITY = ["Base", "Advanced", "Four Factors", "Misc", "Scoring", "Usage", "Opponent", "Defense",
@@ -125,6 +126,8 @@ def manual_name(endpoint, variant, raw):
         if raw == "NORMAL_FG_PCT":
             return "dfd_ns_fg_pct", ""
         return "dfd_" + raw.lower().removeprefix("d_"), "shots by opponents this player/team defended"
+    if raw == "TM_TOV_PCT" and endpoint.startswith(("LeagueDashPlayer", "PlayerDashboard")):
+        return "tov_ratio", "player-level TM_TOV_PCT equals box-score turnoverRatio (checked live 2026-12-05)"
     if endpoint == "LeagueDashPtStats" and raw == "POINTS":
         return "pts", ""
     if endpoint == "LeagueDashPtStats" and raw == "DIST_FEET":
@@ -247,6 +250,21 @@ UNSURE = {
                                          "range filters (dribbles, touch time, defender distance, shot clock), "
                                          "which are extra variants. Recommend n unless we add those",
 }
+# User decisions on the "?" items, 2026-12-05 (all recommendations accepted).
+DECIDED = "user decision 2026-12-05"
+DECISIONS = {  # same keys as UNSURE -> keep
+    ("LeagueDashPlayerStats", "W"): "n", ("LeagueDashPlayerStats", "L"): "n",
+    ("LeagueDashPlayerStats", "W_PCT"): "n", ("LeagueDashTeamStats", "W"): "n",
+    ("LeagueDashTeamStats", "L"): "n", ("LeagueDashTeamStats", "W_PCT"): "n",
+    ("LeagueDashPlayerStats", "DD2"): "n", ("LeagueDashPlayerStats", "TD3"): "n",
+    ("LeagueDashPlayerStats", "DEF_WS"): "y", ("LeagueDashPlayerStats", "DEF_WS_RAW"): "n",
+    ("LeagueDashPtDefend", "G"): "n", ("LeagueDashPtTeamDefend", "G"): "n",
+    ("LeagueDashPtStats", "EFF_FG_PCT"): "n",
+    ("LeagueDashTeamStats", "Opponent"): "n", ("LeagueDashTeamPtShot", "default"): "n",
+    ("BoxScoreFourFactorsV3", "PlayerStats"): "n",
+}
+LABELS_DECISION = "y"  # MATCHUP, WL, SEASON_ID, comment, homeTeamId, awayTeamId: keep as labels
+MODEL_BOTH_TEAM_STATS = {"pace", "poss", "off_rating", "def_rating", "net_rating"}  # team context for players
 MANUAL_CANON = {}  # (endpoint, raw) -> canonical name
 
 
@@ -318,6 +336,17 @@ def main():
             or UNSURE.get((r["endpoint"], r["variant"]))
         if u and r["keep"] == "y" and r["role"] == "stat":
             r.update(keep="?", note=u)
+        if r["endpoint_group"] == "3" and r["canonical_name"] in ("w", "l", "w_pct") and r["keep"] == "y":
+            r.update(keep="n", reason=f"derivable from game results [{DECIDED}]")
+        if r["keep"] == "?":
+            d = DECISIONS.get((r["endpoint"], raw)) or DECISIONS.get((r["endpoint"], r["dataset"])) \
+                or DECISIONS.get((r["endpoint"], r["variant"]))
+            if d is None and raw in LABELS_NEEDED_LATER:
+                d = LABELS_DECISION
+            if d is not None:
+                r.update(keep=d, note=f"{r['note']} [{DECIDED}]")
+                if d == "n":
+                    r["reason"] = DECIDED
 
     # 2. snapshot denominators: GP and MIN turn season totals into per-game/per-minute rates
     for r in rows:
@@ -361,7 +390,10 @@ def main():
             continue
         r["model"] = {"player": "player", "team": "game", "team_starters_bench": "game",
                       "shot": "both"}.get(r["entity"], "")
-        if r["role"] == "key":
+        if r["role"] == "key" or r["role"] == "label":
+            r["model"] = "both"
+        if r["entity"] == "team" and r["role"] == "stat" and (
+                r["canonical_name"] in MODEL_BOTH_TEAM_STATS or r["endpoint"] == "LeagueDashPtTeamDefend"):
             r["model"] = "both"
 
     fields = ["endpoint", "variant", "dataset", "raw_column", "entity", "role", "canonical_name", "naming",
