@@ -1,0 +1,14 @@
+# Seasons and season types to collect (decided 2026-12-05).
+seasons:
+  first: "2013-14"
+  last: "2026-27"            # in progress: collect through yesterday's games
+season_types:
+  - "Regular Season"         # regular season only: no Play-In, no playoffs
+
+# 2019-20 bubble games: keep them, with a flag column (decided 2026-12-05).
+# Definition below is from memory of the 2020 restart; Phase 1 verifies it against the game list
+# (expected: the 88 seeding games, 2020-07-30 to 2020-08-14) before it is used.
+bubble:
+  season: "2019-20"
+  from_date: "2020-07-30"
+  verified: false

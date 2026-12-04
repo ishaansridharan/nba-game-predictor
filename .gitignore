@@ -1,0 +1,10 @@
+# secrets
+.env
+
+# environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# data (raw cache is several GB; everything here is rebuilt by the pipeline)
+data/

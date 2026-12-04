@@ -1,0 +1,690 @@
+column,kind,endpoint_count,endpoints,first_seen_endpoint,first_seen_variant
+AGE,identifier / split label,4,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]",LeagueDashPlayerStats,Base
+CLOSE_DEF_DIST_RANGE,identifier / split label,1,PlayerDashPtShots[default],PlayerDashPtShots,default
+CLOSE_DEF_PERSON_ID,identifier / split label,2,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; PlayerDashPtShotDefend[default (expected_data)]",LeagueDashPtDefend,Overall
+DEFENSE_CATEGORY,identifier / split label,1,PlayerDashPtShotDefend[default (expected_data)],PlayerDashPtShotDefend,default (expected_data)
+DESCRIPTION,identifier / split label,1,TeamAndPlayersVsPlayers[default (expected_data)],TeamAndPlayersVsPlayers,default (expected_data)
+DRIBBLE_RANGE,identifier / split label,1,PlayerDashPtShots[default],PlayerDashPtShots,default
+GAME_DATE,identifier / split label,3,ShotChartDetail[default]; ShotChartLineupDetail[default]; PlayerNextNGames[default],ShotChartDetail,default
+GAME_ID,identifier / split label,3,ShotChartDetail[default]; ShotChartLineupDetail[default]; PlayerNextNGames[default],ShotChartDetail,default
+GAME_RESULT,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+GAME_TIME,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+GRID_TYPE,identifier / split label,3,ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+GROUP_ID,identifier / split label,1,ShotChartLineupDetail[default],ShotChartLineupDetail,default
+GROUP_NAME,identifier / split label,1,ShotChartLineupDetail[default],ShotChartLineupDetail,default
+GROUP_SET,identifier / split label,5,"LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerClutch,Base
+GROUP_VALUE,identifier / split label,3,"PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",PlayerDashboardByLastNGames,Base
+HOME_TEAM_ABBREVIATION,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+HOME_TEAM_ID,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+HOME_TEAM_NAME,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+HOME_TEAM_NICKNAME,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+HOME_WL,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+NICKNAME,identifier / split label,3,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]",LeagueDashPlayerStats,Base
+OVERALL,identifier / split label,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+PASS_FROM,identifier / split label,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+PASS_TEAMMATE_PLAYER_ID,identifier / split label,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+PASS_TO,identifier / split label,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+PASS_TYPE,identifier / split label,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+PLAYER_ID,identifier / split label,11,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance]; PlayerDashPtPass[default]; PlayerDashPtReb[default]; PlayerDashPtShots[default]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]; ShotChartDetail[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+PLAYER_LAST_TEAM_ABBREVIATION,identifier / split label,1,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]",LeagueDashPtDefend,Overall
+PLAYER_LAST_TEAM_ID,identifier / split label,1,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]",LeagueDashPtDefend,Overall
+PLAYER_NAME,identifier / split label,9,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance]; LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]; ShotChartDetail[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+PLAYER_NAME_LAST_FIRST,identifier / split label,3,PlayerDashPtPass[default]; PlayerDashPtReb[default]; PlayerDashPtShots[default],PlayerDashPtPass,default
+PLAYER_POSITION,identifier / split label,1,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]",LeagueDashPtDefend,Overall
+REB_DIST_RANGE,identifier / split label,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+REB_NUM_CONTESTING_RANGE,identifier / split label,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+SEASON_MONTH_NAME,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+SEASON_SEGMENT,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+SEASON_YEAR,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+SHOT_CLOCK_RANGE,identifier / split label,1,PlayerDashPtShots[default],PlayerDashPtShots,default
+SHOT_DIST_RANGE,identifier / split label,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+SHOT_TYPE_RANGE,identifier / split label,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+SORT_ORDER,identifier / split label,2,PlayerDashPtReb[default]; PlayerDashPtShots[default],PlayerDashPtReb,default
+TEAM_ABBREVIATION,identifier / split label,7,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]",LeagueDashPlayerStats,Base
+TEAM_COUNT,identifier / split label,3,"LeagueDashPlayerStats[Advanced, Base, Misc, Scoring, Usage]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+TEAM_DAYS_REST_RANGE,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+TEAM_GAME_LOCATION,identifier / split label,1,"TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",TeamDashboardByGeneralSplits,Base
+TEAM_ID,identifier / split label,12,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; LeagueDashPlayerShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]; LeagueDashTeamShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]; ShotChartDetail[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+TEAM_NAME,identifier / split label,9,"LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashPtStats[Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; LeagueDashTeamShotLocations[5ft Range / Base, 5ft Range / Opponent, 8ft Range / Base, 8ft Range / Opponent, By Zone / Base, By Zone / Opponent]; ShotChartDetail[default]; ShotChartLineupDetail[default]",LeagueDashTeamStats,Base
+TITLE_DESCRIPTION,identifier / split label,1,TeamAndPlayersVsPlayers[default (expected_data)],TeamAndPlayersVsPlayers,default (expected_data)
+TOUCH_TIME_RANGE,identifier / split label,1,PlayerDashPtShots[default],PlayerDashPtShots,default
+VISITOR_TEAM_ABBREVIATION,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+VISITOR_TEAM_ID,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+VISITOR_TEAM_NAME,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+VISITOR_TEAM_NICKNAME,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+VISITOR_WL,identifier / split label,1,PlayerNextNGames[default],PlayerNextNGames,default
+awayTeamId,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+comment,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+familyName,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+firstName,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+gameId,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+homeTeamId,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+jerseyNum,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+nameI,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+personId,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+playerSlug,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+position,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+teamCity,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+teamId,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+teamName,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+teamSlug,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+teamTricode,identifier / split label,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+AST_PCT_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+AST_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+AST_RATIO_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+AST_TO_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+BLKA_RANK,rank,7,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+BLK_RANK,rank,6,"LeagueDashPlayerStats[Base, Defense, Misc]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+DD2_RANK,rank,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+DEF_RATING_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Defense]; LeagueDashTeamStats[Advanced, Defense]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced]",LeagueDashPlayerStats,Advanced
+DEF_WS_RANK,rank,1,LeagueDashPlayerStats[Defense],LeagueDashPlayerStats,Defense
+DREB_PCT_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Defense]; LeagueDashTeamStats[Advanced, Defense]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced]",LeagueDashPlayerStats,Advanced
+DREB_RANK,rank,6,"LeagueDashPlayerStats[Base, Defense]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+EFG_PCT_RANK,rank,7,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Advanced
+E_DEF_RATING_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_NET_RATING_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_OFF_RATING_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_PACE_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_TOV_PCT_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_USG_PCT_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FG3A_RANK,rank,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FG3M_RANK,rank,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FG3_PCT_RANK,rank,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FGA_PG_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FGA_RANK,rank,7,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FGM_PG_RANK,rank,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FGM_RANK,rank,7,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FG_PCT_RANK,rank,7,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Base
+FP_HIGH_SCORE_RANK,rank,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+FTA_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+FTA_RATE_RANK,rank,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+FTM_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+FT_PCT_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+GP_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+L_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+MIN_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+NBA_FANTASY_PTS_RANK,rank,3,"LeagueDashPlayerStats[Base, Misc]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]",LeagueDashPlayerStats,Base
+NET_RATING_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+OFF_RATING_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+OPP_AST_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_BLKA_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_BLK_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_DREB_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_EFG_PCT_RANK,rank,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_FG3A_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG3M_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG3_PCT_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FGA_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FGM_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG_PCT_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FTA_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FTA_RATE_RANK,rank,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_FTM_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FT_PCT_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_OREB_PCT_RANK,rank,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_OREB_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_PFD_RANK,rank,2,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent],LeagueDashTeamStats,Opponent
+OPP_PF_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_PTS_2ND_CHANCE_RANK,rank,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_FB_RANK,rank,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_OFF_TOV_RANK,rank,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_PAINT_RANK,rank,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_REB_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_STL_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_TOV_PCT_RANK,rank,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_TOV_RANK,rank,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OREB_PCT_RANK,rank,6,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]",LeagueDashPlayerStats,Advanced
+OREB_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+PACE_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+PCT_AST_2PM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_AST_3PM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_AST_FGM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_AST_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_BLKA_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_BLK_RANK,rank,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_DREB_RANK,rank,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_FG3A_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FG3M_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FGA_2PT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_FGA_3PT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_FGA_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FGM_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FTA_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FTM_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_OREB_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PFD_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PF_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PTS_2PT_MR_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_2PT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_3PT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_FB_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_FT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_OFF_TOV_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_PAINT_RANK,rank,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_REB_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_STL_RANK,rank,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_TOV_RANK,rank,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_UAST_2PM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_UAST_3PM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_UAST_FGM_RANK,rank,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PFD_RANK,rank,6,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+PF_RANK,rank,6,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+PIE_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+PLUS_MINUS_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base, Opponent]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Opponent, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base, Opponent]",LeagueDashPlayerStats,Base
+PTS_2ND_CHANCE_RANK,rank,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_FB_RANK,rank,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_OFF_TOV_RANK,rank,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_PAINT_RANK,rank,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+REB_PCT_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+REB_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+SP_WORK_DEF_RATING_RANK,rank,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_NET_RATING_RANK,rank,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_OFF_RATING_RANK,rank,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_PACE_RANK,rank,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+STL_RANK,rank,6,"LeagueDashPlayerStats[Base, Defense]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+TD3_RANK,rank,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+TM_TOV_PCT_RANK,rank,6,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]",LeagueDashPlayerStats,Advanced
+TOV_RANK,rank,6,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]",LeagueDashPlayerStats,Base
+TS_PCT_RANK,rank,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+USG_PCT_RANK,rank,3,"LeagueDashPlayerStats[Advanced, Usage]; LeagueDashPlayerClutch[Advanced, Usage]; PlayerDashboardByLastNGames[Advanced, Usage]",LeagueDashPlayerStats,Advanced
+WNBA_FANTASY_PTS_RANK,rank,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+W_PCT_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+W_RANK,rank,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+sp_work_DEF_RATING_RANK,rank,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_NET_RATING_RANK,rank,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_OFF_RATING_RANK,rank,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_PACE_RANK,rank,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+ACTION_TYPE,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+EVENT_TYPE,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+GAME_EVENT_ID,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+HTM,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+LOC_X,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+LOC_Y,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+MINUTES_REMAINING,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+PERIOD,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SECONDS_REMAINING,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_ATTEMPTED_FLAG,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_DISTANCE,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_MADE_FLAG,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_TYPE,shot event field,3,PlayerDashPtShots[default]; ShotChartDetail[default]; ShotChartLineupDetail[default],PlayerDashPtShots,default
+SHOT_ZONE_AREA,shot event field,3,ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_ZONE_BASIC,shot event field,3,ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+SHOT_ZONE_RANGE,shot event field,3,ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+VTM,shot event field,2,ShotChartDetail[default]; ShotChartLineupDetail[default],ShotChartDetail,default
+10-14 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+10-14 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+10-14 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+10-14 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+10-14 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+10-14 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+15-19 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+15-19 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+15-19 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+15-19 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+15-19 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+15-19 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+16-24 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+16-24 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+16-24 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+16-24 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+16-24 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+16-24 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+20-24 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+20-24 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+20-24 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+20-24 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+20-24 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+20-24 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+24+ ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+24+ ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+24+ ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+24+ ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+24+ ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+24+ ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+25-29 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+25-29 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+25-29 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+25-29 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+25-29 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+25-29 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+30-34 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+30-34 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+30-34 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+30-34 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+30-34 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+30-34 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+35-39 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+35-39 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+35-39 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+35-39 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+35-39 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+35-39 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+40+ ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+40+ ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+40+ ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+40+ ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+40+ ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+40+ ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+5-9 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+5-9 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+5-9 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+5-9 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+5-9 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+5-9 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+8-16 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+8-16 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+8-16 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+8-16 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+8-16 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+8-16 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Above the Break 3::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Above the Break 3::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Above the Break 3::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Above the Break 3::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Above the Break 3::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Above the Break 3::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Back Court Shot::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Back Court Shot::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Back Court Shot::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Back Court Shot::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Back Court Shot::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Back Court Shot::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Backcourt::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Backcourt::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Backcourt::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Backcourt::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Backcourt::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Backcourt::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Corner 3::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Corner 3::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Corner 3::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Corner 3::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Corner 3::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Corner 3::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+In The Paint (Non-RA)::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+In The Paint (Non-RA)::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+In The Paint (Non-RA)::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+In The Paint (Non-RA)::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+In The Paint (Non-RA)::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+In The Paint (Non-RA)::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Left Corner 3::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Left Corner 3::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Left Corner 3::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Left Corner 3::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Left Corner 3::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Left Corner 3::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Less Than 5 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+Less Than 5 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+Less Than 5 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Base]; LeagueDashTeamShotLocations[5ft Range / Base],LeagueDashPlayerShotLocations,5ft Range / Base
+Less Than 5 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+Less Than 5 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+Less Than 5 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[5ft Range / Opponent]; LeagueDashTeamShotLocations[5ft Range / Opponent],LeagueDashPlayerShotLocations,5ft Range / Opponent
+Less Than 8 ft.::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Less Than 8 ft.::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Less Than 8 ft.::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Base]; LeagueDashTeamShotLocations[8ft Range / Base],LeagueDashPlayerShotLocations,8ft Range / Base
+Less Than 8 ft.::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Less Than 8 ft.::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Less Than 8 ft.::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[8ft Range / Opponent]; LeagueDashTeamShotLocations[8ft Range / Opponent],LeagueDashPlayerShotLocations,8ft Range / Opponent
+Mid-Range::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Mid-Range::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Mid-Range::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Mid-Range::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Mid-Range::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Mid-Range::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Restricted Area::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Restricted Area::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Restricted Area::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Restricted Area::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Restricted Area::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Restricted Area::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Right Corner 3::FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Right Corner 3::FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Right Corner 3::FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Base]; LeagueDashTeamShotLocations[By Zone / Base],LeagueDashPlayerShotLocations,By Zone / Base
+Right Corner 3::OPP_FGA,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Right Corner 3::OPP_FGM,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+Right Corner 3::OPP_FG_PCT,shot-location zone stat,2,LeagueDashPlayerShotLocations[By Zone / Opponent]; LeagueDashTeamShotLocations[By Zone / Opponent],LeagueDashPlayerShotLocations,By Zone / Opponent
+AST,stat,9,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Passing, Team / Passing]; PlayerDashPtPass[default]",LeagueDashPlayerStats,Base
+AST_ADJ,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+AST_PCT,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+AST_PTS_CREATED,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+AST_RATIO,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+AST_TO,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+AST_TO_PASS_PCT,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+AST_TO_PASS_PCT_ADJ,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+AVG_DREB_DIST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+AVG_DRIB_PER_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+AVG_OREB_DIST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+AVG_REB_DIST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+AVG_SEC_PER_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+AVG_SPEED,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+AVG_SPEED_DEF,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+AVG_SPEED_OFF,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+BLK,stat,8,"LeagueDashPlayerStats[Base, Defense, Misc]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Defense, Team / Defense]",LeagueDashPlayerStats,Base
+BLKA,stat,8,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+CATCH_SHOOT_EFG_PCT,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FG3A,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FG3M,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FG3_PCT,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FGA,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FGM,stat,1,"LeagueDashPtStats[Player / CatchShoot, Team / CatchShoot]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_FG_PCT,stat,1,"LeagueDashPtStats[Player / CatchShoot, Player / Efficiency, Team / CatchShoot, Team / Efficiency]",LeagueDashPtStats,Player / CatchShoot
+CATCH_SHOOT_PTS,stat,1,"LeagueDashPtStats[Player / CatchShoot, Player / Efficiency, Team / CatchShoot, Team / Efficiency]",LeagueDashPtStats,Player / CatchShoot
+C_DREB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+C_OREB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+C_REB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+C_REB_PCT,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+DD2,stat,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+DEF_RATING,stat,6,"LeagueDashPlayerStats[Advanced, Defense]; LeagueDashTeamStats[Advanced, Defense]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced]",LeagueDashPlayerStats,Advanced
+DEF_RIM_FGA,stat,1,"LeagueDashPtStats[Player / Defense, Team / Defense]",LeagueDashPtStats,Player / Defense
+DEF_RIM_FGM,stat,1,"LeagueDashPtStats[Player / Defense, Team / Defense]",LeagueDashPtStats,Player / Defense
+DEF_RIM_FG_PCT,stat,1,"LeagueDashPtStats[Player / Defense, Team / Defense]",LeagueDashPtStats,Player / Defense
+DEF_WS,stat,1,LeagueDashPlayerStats[Defense],LeagueDashPlayerStats,Defense
+DEF_WS_RAW,stat,1,LeagueDashPlayerStats[Defense],LeagueDashPlayerStats,Defense
+DIST_FEET,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+DIST_MILES,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+DIST_MILES_DEF,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+DIST_MILES_OFF,stat,1,"LeagueDashPtStats[Player / SpeedDistance, Team / SpeedDistance]",LeagueDashPtStats,Player / SpeedDistance
+DREB,stat,9,"LeagueDashPlayerStats[Base, Defense]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Defense, Player / Rebounding, Team / Defense, Team / Rebounding]; PlayerDashPtReb[default]",LeagueDashPlayerStats,Base
+DREB_CHANCES,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_CHANCE_DEFER,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_CHANCE_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_CHANCE_PCT_ADJ,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_CONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_CONTEST_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DREB_PCT,stat,6,"LeagueDashPlayerStats[Advanced, Defense]; LeagueDashTeamStats[Advanced, Defense]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced]",LeagueDashPlayerStats,Advanced
+DREB_UNCONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+DRIVES,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_AST,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_AST_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_FGA,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_FGM,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_FG_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Player / Efficiency, Team / Drives, Team / Efficiency]",LeagueDashPtStats,Player / Drives
+DRIVE_FTA,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_FTM,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_FT_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_PASSES,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_PASSES_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_PF,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_PF_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_PTS,stat,1,"LeagueDashPtStats[Player / Drives, Player / Efficiency, Team / Drives, Team / Efficiency]",LeagueDashPtStats,Player / Drives
+DRIVE_PTS_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_TOV,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+DRIVE_TOV_PCT,stat,1,"LeagueDashPtStats[Player / Drives, Team / Drives]",LeagueDashPtStats,Player / Drives
+D_FGA,stat,3,LeagueDashPtDefend[Overall]; LeagueDashPtTeamDefend[Overall]; PlayerDashPtShotDefend[default (expected_data)],LeagueDashPtDefend,Overall
+D_FGM,stat,3,LeagueDashPtDefend[Overall]; LeagueDashPtTeamDefend[Overall]; PlayerDashPtShotDefend[default (expected_data)],LeagueDashPtDefend,Overall
+D_FG_PCT,stat,3,LeagueDashPtDefend[Overall]; LeagueDashPtTeamDefend[Overall]; PlayerDashPtShotDefend[default (expected_data)],LeagueDashPtDefend,Overall
+EFF_FG_PCT,stat,1,"LeagueDashPtStats[Player / Efficiency, Team / Efficiency]",LeagueDashPtStats,Player / Efficiency
+EFG_PCT,stat,9,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamPtShot[default]; PlayerDashPtShots[default]",LeagueDashPlayerStats,Advanced
+ELBOW_TOUCHES,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Player / Possessions, Team / ElbowTouch, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+ELBOW_TOUCH_AST,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_AST_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FGA,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FGM,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FG_PCT,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / ElbowTouch, Team / Efficiency, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FOULS,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FOULS_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FTA,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FTM,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_FT_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_PASSES,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_PASSES_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_PTS,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / ElbowTouch, Team / Efficiency, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_PTS_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_TOV,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+ELBOW_TOUCH_TOV_PCT,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Team / ElbowTouch]",LeagueDashPtStats,Player / ElbowTouch
+E_DEF_RATING,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+E_NET_RATING,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+E_OFF_RATING,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+E_PACE,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+E_TOV_PCT,stat,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+E_USG_PCT,stat,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FG2A,stat,5,LeagueDashPtDefend[2 Pointers]; LeagueDashPtTeamDefend[2 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default],LeagueDashPtDefend,2 Pointers
+FG2A_FREQUENCY,stat,2,LeagueDashTeamPtShot[default]; PlayerDashPtShots[default],LeagueDashTeamPtShot,default
+FG2M,stat,5,LeagueDashPtDefend[2 Pointers]; LeagueDashPtTeamDefend[2 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default],LeagueDashPtDefend,2 Pointers
+FG2_PCT,stat,5,LeagueDashPtDefend[2 Pointers]; LeagueDashPtTeamDefend[2 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default],LeagueDashPtDefend,2 Pointers
+FG3A,stat,13,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtDefend[3 Pointers]; LeagueDashPtTeamDefend[3 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]",LeagueDashPlayerStats,Base
+FG3A_FREQUENCY,stat,2,LeagueDashTeamPtShot[default]; PlayerDashPtShots[default],LeagueDashTeamPtShot,default
+FG3M,stat,13,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtDefend[3 Pointers]; LeagueDashPtTeamDefend[3 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]",LeagueDashPlayerStats,Base
+FG3_PCT,stat,13,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtDefend[3 Pointers]; LeagueDashPtTeamDefend[3 Pointers]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]",LeagueDashPlayerStats,Base
+FGA,stat,14,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]; ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+FGA_FREQUENCY,stat,2,LeagueDashTeamPtShot[default]; PlayerDashPtShots[default],LeagueDashTeamPtShot,default
+FGA_GT_15,stat,2,LeagueDashPtDefend[Greater Than 15Ft]; LeagueDashPtTeamDefend[Greater Than 15Ft],LeagueDashPtDefend,Greater Than 15Ft
+FGA_LT_06,stat,2,LeagueDashPtDefend[Less Than 6Ft]; LeagueDashPtTeamDefend[Less Than 6Ft],LeagueDashPtDefend,Less Than 6Ft
+FGA_LT_10,stat,2,LeagueDashPtDefend[Less Than 10Ft]; LeagueDashPtTeamDefend[Less Than 10Ft],LeagueDashPtDefend,Less Than 10Ft
+FGA_PG,stat,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FGM,stat,14,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]; ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+FGM_GT_15,stat,2,LeagueDashPtDefend[Greater Than 15Ft]; LeagueDashPtTeamDefend[Greater Than 15Ft],LeagueDashPtDefend,Greater Than 15Ft
+FGM_LT_06,stat,2,LeagueDashPtDefend[Less Than 6Ft]; LeagueDashPtTeamDefend[Less Than 6Ft],LeagueDashPtDefend,Less Than 6Ft
+FGM_LT_10,stat,2,LeagueDashPtDefend[Less Than 10Ft]; LeagueDashPtTeamDefend[Less Than 10Ft],LeagueDashPtDefend,Less Than 10Ft
+FGM_PG,stat,3,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced]; PlayerDashboardByLastNGames[Advanced],LeagueDashPlayerStats,Advanced
+FG_PCT,stat,14,"LeagueDashPlayerStats[Advanced, Base, Scoring]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Opponent, Scoring]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Opponent, Scoring]; TeamDashboardByGeneralSplits[Base]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtShots[default]; ShotChartDetail[default]; ShotChartLeagueWide[default]; ShotChartLineupDetail[default]",LeagueDashPlayerStats,Base
+FP_HIGH_SCORE,stat,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+FREQ,stat,3,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; PlayerDashPtShotDefend[default (expected_data)]",LeagueDashPtDefend,Overall
+FREQUENCY,stat,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+FRONT_CT_TOUCHES,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+FTA,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+FTA_RATE,stat,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+FTM,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+FT_AST,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+FT_PCT,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+G,stat,7,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashTeamPtShot[default]; PlayerDashPtPass[default]; PlayerDashPtReb[default]; PlayerDashPtShotDefend[default (expected_data)]; PlayerDashPtShots[default]",LeagueDashPtDefend,Overall
+GP,stat,12,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]; LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft, Overall]; LeagueDashTeamPtShot[default]; PlayerDashPtShotDefend[default (expected_data)]; PlayerDashPtShots[default]",LeagueDashPlayerStats,Base
+GT_15_PCT,stat,2,LeagueDashPtDefend[Greater Than 15Ft]; LeagueDashPtTeamDefend[Greater Than 15Ft],LeagueDashPtDefend,Greater Than 15Ft
+L,stat,7,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]",LeagueDashPlayerStats,Base
+LT_06_PCT,stat,2,LeagueDashPtDefend[Less Than 6Ft]; LeagueDashPtTeamDefend[Less Than 6Ft],LeagueDashPtDefend,Less Than 6Ft
+LT_10_PCT,stat,2,LeagueDashPtDefend[Less Than 10Ft]; LeagueDashPtTeamDefend[Less Than 10Ft],LeagueDashPtDefend,Less Than 10Ft
+MIN,stat,8,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]",LeagueDashPlayerStats,Base
+NBA_FANTASY_PTS,stat,3,"LeagueDashPlayerStats[Base, Misc]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]",LeagueDashPlayerStats,Base
+NET_RATING,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+NORMAL_FG_PCT,stat,3,LeagueDashPtDefend[Overall]; LeagueDashPtTeamDefend[Overall]; PlayerDashPtShotDefend[default (expected_data)],LeagueDashPtDefend,Overall
+NS_FG2_PCT,stat,2,LeagueDashPtDefend[2 Pointers]; LeagueDashPtTeamDefend[2 Pointers],LeagueDashPtDefend,2 Pointers
+NS_FG3_PCT,stat,2,LeagueDashPtDefend[3 Pointers]; LeagueDashPtTeamDefend[3 Pointers],LeagueDashPtDefend,3 Pointers
+NS_GT_15_PCT,stat,2,LeagueDashPtDefend[Greater Than 15Ft]; LeagueDashPtTeamDefend[Greater Than 15Ft],LeagueDashPtDefend,Greater Than 15Ft
+NS_LT_06_PCT,stat,2,LeagueDashPtDefend[Less Than 6Ft]; LeagueDashPtTeamDefend[Less Than 6Ft],LeagueDashPtDefend,Less Than 6Ft
+NS_LT_10_PCT,stat,2,LeagueDashPtDefend[Less Than 10Ft]; LeagueDashPtTeamDefend[Less Than 10Ft],LeagueDashPtDefend,Less Than 10Ft
+OFF_RATING,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+OPP_AST,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_BLK,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_BLKA,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_DREB,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_EFG_PCT,stat,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_FG3A,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG3M,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG3_PCT,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FGA,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FGM,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FG_PCT,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FTA,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FTA_RATE,stat,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_FTM,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_FT_PCT,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_OREB,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_OREB_PCT,stat,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OPP_PF,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_PFD,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_PFD1,stat,1,TeamDashboardByGeneralSplits[Opponent],TeamDashboardByGeneralSplits,Opponent
+OPP_PTS,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_PTS_2ND_CHANCE,stat,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_FB,stat,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_OFF_TOV,stat,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_PTS_PAINT,stat,6,"LeagueDashPlayerStats[Defense, Misc]; LeagueDashTeamStats[Defense, Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc]",LeagueDashPlayerStats,Misc
+OPP_REB,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_STL,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_TOV,stat,3,LeagueDashTeamStats[Opponent]; LeagueDashTeamClutch[Opponent]; TeamDashboardByGeneralSplits[Opponent],LeagueDashTeamStats,Opponent
+OPP_TOV_PCT,stat,3,LeagueDashTeamStats[Four Factors]; LeagueDashTeamClutch[Four Factors]; TeamDashboardByGeneralSplits[Four Factors],LeagueDashTeamStats,Four Factors
+OREB,stat,9,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Rebounding, Team / Rebounding]; PlayerDashPtReb[default]",LeagueDashPlayerStats,Base
+OREB_CHANCES,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_CHANCE_DEFER,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_CHANCE_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_CHANCE_PCT_ADJ,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_CONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_CONTEST_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+OREB_PCT,stat,6,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]",LeagueDashPlayerStats,Advanced
+OREB_UNCONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+PACE,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+PACE_PER40,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+PAINT_TOUCHES,stat,1,"LeagueDashPtStats[Player / PaintTouch, Player / Possessions, Team / PaintTouch, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+PAINT_TOUCH_AST,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_AST_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FGA,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FGM,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FG_PCT,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PaintTouch, Team / Efficiency, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FOULS,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FOULS_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FTA,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FTM,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_FT_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_PASSES,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_PASSES_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_PTS,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PaintTouch, Team / Efficiency, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_PTS_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_TOV,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PAINT_TOUCH_TOV_PCT,stat,1,"LeagueDashPtStats[Player / PaintTouch, Team / PaintTouch]",LeagueDashPtStats,Player / PaintTouch
+PASS,stat,1,PlayerDashPtPass[default],PlayerDashPtPass,default
+PASSES_MADE,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+PASSES_RECEIVED,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+PCT_AST,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_AST_2PM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_AST_3PM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_AST_FGM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_BLK,stat,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_BLKA,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_DREB,stat,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_FG3A,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FG3M,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FGA,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FGA_2PT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_FGA_3PT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_FGM,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FTA,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_FTM,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_OREB,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PF,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PFD,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PLUSMINUS,stat,3,LeagueDashPtDefend[Overall]; LeagueDashPtTeamDefend[Overall]; PlayerDashPtShotDefend[default (expected_data)],LeagueDashPtDefend,Overall
+PCT_PTS,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_PTS_2PT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_2PT_MR,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_3PT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_FB,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_FT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_OFF_TOV,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_PTS_PAINT,stat,6,LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring],LeagueDashPlayerStats,Scoring
+PCT_REB,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_STL,stat,3,"LeagueDashPlayerStats[Defense, Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage]",LeagueDashPlayerStats,Usage
+PCT_TOV,stat,3,LeagueDashPlayerStats[Usage]; LeagueDashPlayerClutch[Usage]; PlayerDashboardByLastNGames[Usage],LeagueDashPlayerStats,Usage
+PCT_UAST_2PM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_UAST_3PM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PCT_UAST_FGM,stat,7,"LeagueDashPlayerStats[Scoring]; LeagueDashTeamStats[Scoring]; LeagueDashPlayerClutch[Scoring]; LeagueDashTeamClutch[Scoring]; PlayerDashboardByLastNGames[Scoring]; TeamDashboardByGeneralSplits[Scoring]; TeamDashboardByShootingSplits[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]",LeagueDashPlayerStats,Scoring
+PF,stat,7,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+PFD,stat,7,"LeagueDashPlayerStats[Base, Misc]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Misc, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Misc, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+PIE,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+PLUSMINUS,stat,2,"LeagueDashPtDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft]; LeagueDashPtTeamDefend[2 Pointers, 3 Pointers, Greater Than 15Ft, Less Than 10Ft, Less Than 6Ft]",LeagueDashPtDefend,3 Pointers
+PLUS_MINUS,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base, Opponent]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Opponent, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base, Opponent]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+POINTS,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / Possessions, Team / Efficiency, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+POSS,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+POST_TOUCHES,stat,1,"LeagueDashPtStats[Player / Possessions, Player / PostTouch, Team / Possessions, Team / PostTouch]",LeagueDashPtStats,Player / Possessions
+POST_TOUCH_AST,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_AST_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FGA,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FGM,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FG_PCT,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PostTouch, Team / Efficiency, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FOULS,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FOULS_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FTA,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FTM,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_FT_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_PASSES,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_PASSES_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_PTS,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PostTouch, Team / Efficiency, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_PTS_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_TOV,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POST_TOUCH_TOV_PCT,stat,1,"LeagueDashPtStats[Player / PostTouch, Team / PostTouch]",LeagueDashPtStats,Player / PostTouch
+POTENTIAL_AST,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+PTS,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+PTS_2ND_CHANCE,stat,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_FB,stat,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_OFF_TOV,stat,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_PAINT,stat,6,LeagueDashPlayerStats[Misc]; LeagueDashTeamStats[Misc]; LeagueDashPlayerClutch[Misc]; LeagueDashTeamClutch[Misc]; PlayerDashboardByLastNGames[Misc]; TeamDashboardByGeneralSplits[Misc],LeagueDashPlayerStats,Misc
+PTS_PER_ELBOW_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+PTS_PER_PAINT_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+PTS_PER_POST_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+PTS_PER_TOUCH,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+PULL_UP_EFG_PCT,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FG3A,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FG3M,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FG3_PCT,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FGA,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FGM,stat,1,"LeagueDashPtStats[Player / PullUpShot, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_FG_PCT,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PullUpShot, Team / Efficiency, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+PULL_UP_PTS,stat,1,"LeagueDashPtStats[Player / Efficiency, Player / PullUpShot, Team / Efficiency, Team / PullUpShot]",LeagueDashPtStats,Player / PullUpShot
+REB,stat,9,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Rebounding, Team / Rebounding]; PlayerDashPtReb[default]",LeagueDashPlayerStats,Base
+REB_CHANCES,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_CHANCE_DEFER,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_CHANCE_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_CHANCE_PCT_ADJ,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_CONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_CONTEST_PCT,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+REB_FREQUENCY,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+REB_PCT,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+REB_UNCONTEST,stat,1,"LeagueDashPtStats[Player / Rebounding, Team / Rebounding]",LeagueDashPtStats,Player / Rebounding
+SECONDARY_AST,stat,1,"LeagueDashPtStats[Player / Passing, Team / Passing]",LeagueDashPtStats,Player / Passing
+SP_WORK_DEF_RATING,stat,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_NET_RATING,stat,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_OFF_RATING,stat,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+SP_WORK_PACE,stat,1,PlayerDashboardByLastNGames[Advanced],PlayerDashboardByLastNGames,Advanced
+STL,stat,8,"LeagueDashPlayerStats[Base, Defense]; LeagueDashTeamStats[Base, Defense]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]; LeagueDashPtStats[Player / Defense, Team / Defense]",LeagueDashPlayerStats,Base
+TD3,stat,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+TIME_OF_POSS,stat,1,"LeagueDashPtStats[Player / Possessions, Team / Possessions]",LeagueDashPtStats,Player / Possessions
+TM_TOV_PCT,stat,6,"LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced, Four Factors]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced, Four Factors]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced, Four Factors]",LeagueDashPlayerStats,Advanced
+TOUCHES,stat,1,"LeagueDashPtStats[Player / ElbowTouch, Player / PaintTouch, Player / Possessions, Player / PostTouch, Team / ElbowTouch, Team / PaintTouch, Team / Possessions, Team / PostTouch]",LeagueDashPtStats,Player / Possessions
+TOV,stat,7,"LeagueDashPlayerStats[Base]; LeagueDashTeamStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; LeagueDashTeamClutch[Base, Defense, Usage]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]; TeamDashboardByGeneralSplits[Base]; TeamAndPlayersVsPlayers[default (expected_data)]",LeagueDashPlayerStats,Base
+TS_PCT,stat,6,LeagueDashPlayerStats[Advanced]; LeagueDashTeamStats[Advanced]; LeagueDashPlayerClutch[Advanced]; LeagueDashTeamClutch[Advanced]; PlayerDashboardByLastNGames[Advanced]; TeamDashboardByGeneralSplits[Advanced],LeagueDashPlayerStats,Advanced
+UC_DREB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+UC_OREB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+UC_REB,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+UC_REB_PCT,stat,1,PlayerDashPtReb[default],PlayerDashPtReb,default
+USG_PCT,stat,3,"LeagueDashPlayerStats[Advanced, Usage]; LeagueDashPlayerClutch[Advanced, Usage]; PlayerDashboardByLastNGames[Advanced, Usage]",LeagueDashPlayerStats,Advanced
+W,stat,7,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]; LeagueDashPtStats[Player / CatchShoot, Player / Defense, Player / Drives, Player / Efficiency, Player / ElbowTouch, Player / PaintTouch, Player / Passing, Player / Possessions, Player / PostTouch, Player / PullUpShot, Player / Rebounding, Player / SpeedDistance, Team / CatchShoot, Team / Defense, Team / Drives, Team / Efficiency, Team / ElbowTouch, Team / PaintTouch, Team / Passing, Team / Possessions, Team / PostTouch, Team / PullUpShot, Team / Rebounding, Team / SpeedDistance]",LeagueDashPlayerStats,Base
+WNBA_FANTASY_PTS,stat,3,"LeagueDashPlayerStats[Base]; LeagueDashPlayerClutch[Base, Defense, Four Factors, Opponent]; PlayerDashboardByLastNGames[Base, Four Factors, Opponent]",LeagueDashPlayerStats,Base
+W_PCT,stat,6,"LeagueDashPlayerStats[Advanced, Base, Defense, Misc, Scoring, Usage]; LeagueDashTeamStats[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring]; LeagueDashPlayerClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; LeagueDashTeamClutch[Advanced, Base, Defense, Four Factors, Misc, Opponent, Scoring, Usage]; PlayerDashboardByLastNGames[Advanced, Base, Four Factors, Misc, Opponent, Scoring, Usage]; TeamDashboardByGeneralSplits[Advanced, Base, Four Factors, Misc, Opponent, Scoring]",LeagueDashPlayerStats,Base
+assists,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+blocks,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+blocksAgainst,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+contestedFieldGoalPercentage,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+contestedFieldGoalsAttempted,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+contestedFieldGoalsMade,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+defendedAtRimFieldGoalPercentage,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+defendedAtRimFieldGoalsAttempted,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+defendedAtRimFieldGoalsMade,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+distance,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+fieldGoalPercentage,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+foulsDrawn,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+foulsPersonal,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+freeThrowAssists,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+minutes,stat,2,BoxScoreMiscV3[default]; BoxScorePlayerTrackV3[default],BoxScoreMiscV3,default
+oppPointsFastBreak,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+oppPointsOffTurnovers,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+oppPointsPaint,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+oppPointsSecondChance,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+passes,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+pointsFastBreak,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+pointsOffTurnovers,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+pointsPaint,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+pointsSecondChance,stat,1,BoxScoreMiscV3[default],BoxScoreMiscV3,default
+reboundChancesDefensive,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+reboundChancesOffensive,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+reboundChancesTotal,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+secondaryAssists,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+sp_work_DEF_RATING,stat,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_NET_RATING,stat,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_OFF_RATING,stat,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+sp_work_PACE,stat,2,LeagueDashPlayerStats[Advanced]; LeagueDashPlayerClutch[Advanced],LeagueDashPlayerStats,Advanced
+speed,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+touches,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+uncontestedFieldGoalsAttempted,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+uncontestedFieldGoalsMade,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
+uncontestedFieldGoalsPercentage,stat,1,BoxScorePlayerTrackV3[default],BoxScorePlayerTrackV3,default
