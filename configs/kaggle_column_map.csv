@@ -1,0 +1,180 @@
+entity,kaggle_column,match_rate,rows_compared,kaggle_null_share,v3_endpoint,v3_raw_column,canonical_name,keep,status
+player,points,1.0,55628,0.0,BoxScoreTraditionalV3,points,pts,y,exact
+player,assists,1.0,55628,0.0,BoxScoreTraditionalV3,assists,ast,y,exact
+player,reboundsTotal,1.0,55628,0.0,BoxScoreTraditionalV3,reboundsTotal,reb,y,exact
+player,reboundsOffensive,1.0,55628,0.0,BoxScoreTraditionalV3,reboundsOffensive,oreb,y,exact
+player,reboundsDefensive,1.0,55628,0.0,BoxScoreTraditionalV3,reboundsDefensive,dreb,y,exact
+player,fieldGoalsMade,1.0,55628,0.0,BoxScoreTraditionalV3,fieldGoalsMade,fgm,y,exact
+player,fieldGoalsAttempted,1.0,55628,0.0,BoxScoreTraditionalV3,fieldGoalsAttempted,fga,y,exact
+player,fieldGoalsPercentage,1.0,55628,0.0,BoxScoreTraditionalV3,fieldGoalsPercentage,fg_pct,y,exact
+player,threePointersMade,1.0,55628,0.0,BoxScoreTraditionalV3,threePointersMade,fg3m,y,exact
+player,threePointersAttempted,1.0,55628,0.0,BoxScoreTraditionalV3,threePointersAttempted,fg3a,y,exact
+player,threePointersPercentage,1.0,55628,0.0,BoxScoreTraditionalV3,threePointersPercentage,fg3_pct,y,exact
+player,freeThrowsMade,1.0,55628,0.0,BoxScoreTraditionalV3,freeThrowsMade,ftm,y,exact
+player,freeThrowsAttempted,1.0,55628,0.0,BoxScoreTraditionalV3,freeThrowsAttempted,fta,y,exact
+player,freeThrowsPercentage,1.0,55628,0.0,BoxScoreTraditionalV3,freeThrowsPercentage,ft_pct,y,exact
+player,steals,1.0,55628,0.0,BoxScoreTraditionalV3,steals,stl,y,exact
+player,blocks,1.0,55628,0.0,BoxScoreTraditionalV3,blocks,blk,y,exact
+player,blocksAgainst,1.0,55624,0.0001,BoxScoreMiscV3,blocksAgainst,blka,y,exact
+player,turnovers,1.0,55628,0.0,BoxScoreTraditionalV3,turnovers,tov,y,exact
+player,foulsPersonal,1.0,55628,0.0,BoxScoreTraditionalV3,foulsPersonal,pf,y,exact
+player,foulsAgainst,1.0,55624,0.0001,BoxScoreMiscV3,foulsDrawn,pfd,y,exact
+player,plusMinusPoints,0.9887,55628,0.0,BoxScoreTraditionalV3,plusMinusPoints,plus_minus,y,close
+player,doubleDouble,0.8701,55624,0.0001,BoxScoreAdvancedV3,offensiveReboundPercentage,oreb_pct,y,no match
+player,tripleDouble,0.9332,55624,0.0001,BoxScoreAdvancedV3,offensiveReboundPercentage,oreb_pct,y,no match
+player,estimatedOffensiveRating,0.0391,55628,0.0,BoxScoreAdvancedV3,estimatedOffensiveRating,e_off_rating,n,no match
+player,offensiveRating,1.0,55628,0.0,BoxScoreAdvancedV3,offensiveRating,off_rating,y,exact
+player,spWorkOffensiveRating,1.0,55628,0.0,BoxScoreAdvancedV3,estimatedOffensiveRating,e_off_rating,n,exact
+player,estimatedDefensiveRating,0.0349,55628,0.0,BoxScoreAdvancedV3,estimatedDefensiveRating,e_def_rating,n,no match
+player,defensiveRating,1.0,55628,0.0,BoxScoreAdvancedV3,defensiveRating,def_rating,y,exact
+player,spWorkDefensiveRating,1.0,55628,0.0,BoxScoreAdvancedV3,estimatedDefensiveRating,e_def_rating,n,exact
+player,estimatedNetRating,0.0185,55628,0.0,BoxScoreAdvancedV3,estimatedNetRating,e_net_rating,n,no match
+player,netRating,1.0,55628,0.0,BoxScoreAdvancedV3,netRating,net_rating,y,exact
+player,spWorkNetRating,1.0,55628,0.0,BoxScoreAdvancedV3,estimatedNetRating,e_net_rating,n,exact
+player,assistPercentage,1.0,55628,0.0,BoxScoreAdvancedV3,assistPercentage,ast_pct,y,exact
+player,assistToTurnoverRatio,1.0,55628,0.0,BoxScoreAdvancedV3,assistToTurnover,ast_to,y,exact
+player,assistRatio,1.0,55628,0.0,BoxScoreAdvancedV3,assistRatio,ast_ratio,y,exact
+player,offensiveReboundPercentage,0.9593,55628,0.0,BoxScoreAdvancedV3,offensiveReboundPercentage,oreb_pct,y,close
+player,defensiveReboundPercentage,0.8002,55628,0.0,BoxScoreAdvancedV3,defensiveReboundPercentage,dreb_pct,y,no match
+player,reboundPercentage,0.8739,55628,0.0,BoxScoreAdvancedV3,reboundPercentage,reb_pct,y,no match
+player,teamTurnoverPercentage,1.0,55628,0.0,BoxScoreAdvancedV3,turnoverRatio,tov_ratio,y,exact
+player,estimatedTurnoverPercentage,0.6206,55628,0.0,BoxScoreAdvancedV3,turnoverRatio,tov_ratio,y,no match
+player,effectiveFieldGoalPercentage,1.0,55628,0.0,BoxScoreAdvancedV3,effectiveFieldGoalPercentage,efg_pct,y,exact
+player,trueShootingPercentage,1.0,55628,0.0,BoxScoreAdvancedV3,trueShootingPercentage,ts_pct,y,exact
+player,usagePercentage,1.0,55628,0.0,BoxScoreAdvancedV3,usagePercentage,usg_pct,y,exact
+player,estimatedUsagePercentage,0.3069,55628,0.0,BoxScoreScoringV3,percentageUnassisted3pt,pct_uast_3pm,y,no match
+player,estimatedPace,0.0101,55628,0.0,BoxScoreAdvancedV3,estimatedPace,e_pace,n,no match
+player,pace,0.9997,55628,0.0,BoxScoreAdvancedV3,pace,pace,y,exact
+player,pacePer40,0.9996,55628,0.0,BoxScoreAdvancedV3,pacePer40,pace_per40,n,exact
+player,spWorkPace,0.9997,55628,0.0,BoxScoreAdvancedV3,estimatedPace,e_pace,n,exact
+player,playerImpactEstimate,1.0,55628,0.0,BoxScoreAdvancedV3,PIE,pie,y,exact
+player,possessions,1.0,55628,0.0,BoxScoreAdvancedV3,possessions,poss,y,exact
+player,pointsOffTurnovers,1.0,55628,0.0,BoxScoreMiscV3,pointsOffTurnovers,pts_off_tov,y,exact
+player,pointsSecondChance,1.0,55628,0.0,BoxScoreMiscV3,pointsSecondChance,pts_2nd_chance,y,exact
+player,pointsFastBreak,1.0,55628,0.0,BoxScoreMiscV3,pointsFastBreak,pts_fb,y,exact
+player,pointsInPaint,1.0,55628,0.0,BoxScoreMiscV3,pointsPaint,pts_paint,y,exact
+player,opponentPointsOffTurnovers,1.0,55628,0.0,BoxScoreMiscV3,oppPointsOffTurnovers,opp_pts_off_tov,y,exact
+player,opponentPointsSecondChance,1.0,55628,0.0,BoxScoreMiscV3,oppPointsSecondChance,opp_pts_2nd_chance,y,exact
+player,opponentPointsFastBreak,1.0,55628,0.0,BoxScoreMiscV3,oppPointsFastBreak,opp_pts_fb,y,exact
+player,opponentPointsInPaint,1.0,55628,0.0,BoxScoreMiscV3,oppPointsPaint,opp_pts_paint,y,exact
+player,percentFieldGoalAttempts2Point,1.0,55628,0.0,BoxScoreScoringV3,percentageFieldGoalsAttempted2pt,pct_fga_2pt,y,exact
+player,percentFieldGoalAttempts3Point,1.0,55628,0.0,BoxScoreScoringV3,percentageFieldGoalsAttempted3pt,pct_fga_3pt,y,exact
+player,percentPoints2Point,1.0,55628,0.0,BoxScoreScoringV3,percentagePoints2pt,pct_pts_2pt,y,exact
+player,percentPoints2PointMidRange,1.0,55628,0.0,BoxScoreScoringV3,percentagePointsMidrange2pt,pct_pts_2pt_mr,y,exact
+player,percentPoints3Point,1.0,55628,0.0,BoxScoreScoringV3,percentagePoints3pt,pct_pts_3pt,y,exact
+player,percentPointsFastBreak,1.0,55628,0.0,BoxScoreScoringV3,percentagePointsFastBreak,pct_pts_fb,y,exact
+player,percentPointsFreeThrow,0.8851,55628,0.0,BoxScoreScoringV3,percentagePointsFreeThrow,pct_pts_ft,y,no match
+player,percentPointsOffTurnovers,1.0,55628,0.0,BoxScoreScoringV3,percentagePointsOffTurnovers,pct_pts_off_tov,y,exact
+player,percentPointsInPaint,1.0,55628,0.0,BoxScoreScoringV3,percentagePointsPaint,pct_pts_paint,y,exact
+player,percentAssisted2PointMade,1.0,55628,0.0,BoxScoreScoringV3,percentageAssisted2pt,pct_ast_2pm,y,exact
+player,percentUnassisted2PointMade,1.0,55628,0.0,BoxScoreScoringV3,percentageUnassisted2pt,pct_uast_2pm,y,exact
+player,percentAssisted3PointMade,1.0,55628,0.0,BoxScoreScoringV3,percentageAssisted3pt,pct_ast_3pm,y,exact
+player,percentUnassisted3PointMade,1.0,55628,0.0,BoxScoreScoringV3,percentageUnassisted3pt,pct_uast_3pm,y,exact
+player,percentAssistedFieldGoalsMade,1.0,55628,0.0,BoxScoreScoringV3,percentageAssistedFGM,pct_ast_fgm,y,exact
+player,percentUnassistedFieldGoalsMade,1.0,55628,0.0,BoxScoreScoringV3,percentageUnassistedFGM,pct_uast_fgm,y,exact
+player,percentTeamFieldGoalsMade,1.0,55628,0.0,BoxScoreUsageV3,percentageFieldGoalsMade,pct_fgm,y,exact
+player,percentTeamFieldGoalsAttempted,1.0,55628,0.0,BoxScoreUsageV3,percentageFieldGoalsAttempted,pct_fga,y,exact
+player,percentTeamThreePointersMade,1.0,55628,0.0,BoxScoreUsageV3,percentageThreePointersMade,pct_fg3m,y,exact
+player,percentTeamThreePointersAttempted,1.0,55628,0.0,BoxScoreUsageV3,percentageThreePointersAttempted,pct_fg3a,y,exact
+player,percentTeamFreeThrowsMade,1.0,55628,0.0,BoxScoreUsageV3,percentageFreeThrowsMade,pct_ftm,y,exact
+player,percentTeamFreeThrowsAttempted,1.0,55628,0.0,BoxScoreUsageV3,percentageFreeThrowsAttempted,pct_fta,y,exact
+player,percentTeamOffensiveRebounds,1.0,55628,0.0,BoxScoreUsageV3,percentageReboundsOffensive,pct_oreb,y,exact
+player,percentTeamDefensiveRebounds,1.0,55628,0.0,BoxScoreUsageV3,percentageReboundsDefensive,pct_dreb,y,exact
+player,percentTeamRebounds,1.0,55628,0.0,BoxScoreUsageV3,percentageReboundsTotal,pct_reb,y,exact
+player,percentTeamAssists,1.0,55628,0.0,BoxScoreUsageV3,percentageAssists,pct_ast,y,exact
+player,percentTeamTurnovers,1.0,55628,0.0,BoxScoreUsageV3,percentageTurnovers,pct_tov,y,exact
+player,percentTeamSteals,1.0,55628,0.0,BoxScoreUsageV3,percentageSteals,pct_stl,y,exact
+player,percentTeamBlocks,1.0,55628,0.0,BoxScoreUsageV3,percentageBlocks,pct_blk,y,exact
+player,percentTeamBlocksAgainst,1.0,55628,0.0,BoxScoreUsageV3,percentageBlocksAllowed,pct_blka,y,exact
+player,percentTeamFoulsPersonal,1.0,55628,0.0,BoxScoreUsageV3,percentagePersonalFouls,pct_pf,y,exact
+player,percentTeamFoulsDrawn,1.0,55628,0.0,BoxScoreUsageV3,percentagePersonalFoulsDrawn,pct_pfd,y,exact
+player,percentTeamPoints,1.0,55628,0.0,BoxScoreUsageV3,percentagePoints,pct_pts,y,exact
+team,teamScore,1.0,5292,0.0,BoxScoreTraditionalV3,points,pts,y,exact
+team,opponentScore,0.0446,5292,0.0,BoxScoreAdvancedV3,defensiveRating,def_rating,y,no match
+team,numMinutes,0.004,5292,0.0,BoxScoreAdvancedV3,assistToTurnover,ast_to,y,no match
+team,assists,1.0,5292,0.0,BoxScoreTraditionalV3,assists,ast,y,exact
+team,steals,1.0,5292,0.0,BoxScoreTraditionalV3,steals,stl,y,exact
+team,blocks,1.0,5292,0.0,BoxScoreTraditionalV3,blocks,blk,y,exact
+team,blocksAgainst,1.0,5292,0.0,BoxScoreMiscV3,blocksAgainst,blka,y,exact
+team,fieldGoalsMade,1.0,5292,0.0,BoxScoreTraditionalV3,fieldGoalsMade,fgm,y,exact
+team,fieldGoalsAttempted,1.0,5292,0.0,BoxScoreTraditionalV3,fieldGoalsAttempted,fga,y,exact
+team,fieldGoalsPercentage,1.0,5292,0.0,BoxScoreTraditionalV3,fieldGoalsPercentage,fg_pct,y,exact
+team,threePointersMade,1.0,5292,0.0,BoxScoreTraditionalV3,threePointersMade,fg3m,y,exact
+team,threePointersAttempted,1.0,5292,0.0,BoxScoreTraditionalV3,threePointersAttempted,fg3a,y,exact
+team,threePointersPercentage,1.0,5292,0.0,BoxScoreTraditionalV3,threePointersPercentage,fg3_pct,y,exact
+team,freeThrowsMade,1.0,5292,0.0,BoxScoreTraditionalV3,freeThrowsMade,ftm,y,exact
+team,freeThrowsAttempted,1.0,5292,0.0,BoxScoreTraditionalV3,freeThrowsAttempted,fta,y,exact
+team,freeThrowsPercentage,1.0,5292,0.0,BoxScoreTraditionalV3,freeThrowsPercentage,ft_pct,y,exact
+team,reboundsOffensive,1.0,5292,0.0,BoxScoreTraditionalV3,reboundsOffensive,oreb,y,exact
+team,reboundsDefensive,1.0,5292,0.0,BoxScoreTraditionalV3,reboundsDefensive,dreb,y,exact
+team,reboundsTotal,1.0,5292,0.0,BoxScoreTraditionalV3,reboundsTotal,reb,y,exact
+team,reboundsTeam,0.0915,5292,0.0,BoxScoreTraditionalV3,steals,stl,y,no match
+team,foulsPersonal,1.0,5292,0.0,BoxScoreTraditionalV3,foulsPersonal,pf,y,exact
+team,personalFoulsDrawn,1.0,5292,0.0,BoxScoreMiscV3,foulsDrawn,pfd,y,exact
+team,turnovers,0.5546,5292,0.0,BoxScoreTraditionalV3,turnovers,tov,y,no match
+team,turnoversTeam,0.3537,5292,0.0,BoxScoreScoringV3,percentagePointsFastBreak,pct_pts_fb,y,no match
+team,plusMinusPoints,1.0,5292,0.0,BoxScoreTraditionalV3,plusMinusPoints,plus_minus,y,exact
+team,q1Points,0.0529,5292,0.0,BoxScoreTraditionalV3,assists,ast,y,no match
+team,q2Points,0.0588,5292,0.0,BoxScoreTraditionalV3,assists,ast,y,no match
+team,q3Points,0.0527,5292,0.0,BoxScoreTraditionalV3,assists,ast,y,no match
+team,q4Points,0.0546,5292,0.0,BoxScoreTraditionalV3,assists,ast,y,no match
+team,ot1Points,0.0982,326,0.9384,BoxScoreTraditionalV3,steals,stl,y,no match
+team,ot2Points,0.0781,64,0.9879,BoxScoreTraditionalV3,steals,stl,y,no match
+team,otAllPoints,0.0828,326,0.9384,BoxScoreTraditionalV3,steals,stl,y,no match
+team,benchPoints,0.027,5292,0.0,BoxScoreTraditionalV3,foulsPersonal,pf,y,no match
+team,biggestLead,0.0506,5292,0.0,BoxScoreScoringV3,percentagePointsFastBreak,pct_pts_fb,y,no match
+team,biggestScoringRun,0.0898,5292,0.0,BoxScoreTraditionalV3,steals,stl,y,no match
+team,leadChanges,0.0901,5292,0.0,BoxScorePlayerTrackV3,freeThrowAssists,ft_ast,y,no match
+team,pointsFastBreak,1.0,5292,0.0,BoxScoreMiscV3,pointsFastBreak,pts_fb,y,exact
+team,pointsFromTurnovers,0.9996,5292,0.0,BoxScoreMiscV3,pointsOffTurnovers,pts_off_tov,y,exact
+team,pointsInThePaint,1.0,5292,0.0,BoxScoreMiscV3,pointsPaint,pts_paint,y,exact
+team,pointsSecondChance,1.0,5292,0.0,BoxScoreMiscV3,pointsSecondChance,pts_2nd_chance,y,exact
+team,timesTied,0.11,5292,0.0,BoxScoreAdvancedV3,usagePercentage,usg_pct,n,no match
+team,timeoutsRemaining,0.5777,5292,0.0,BoxScoreAdvancedV3,usagePercentage,usg_pct,n,no match
+team,seasonWins,0.0384,5292,0.0,BoxScorePlayerTrackV3,secondaryAssists,secondary_ast,y,no match
+team,seasonLosses,0.0382,5292,0.0,BoxScoreAdvancedV3,usagePercentage,usg_pct,n,no match
+team,estimatedOffensiveRating,0.0176,5292,0.0,BoxScoreAdvancedV3,offensiveRating,off_rating,y,no match
+team,offensiveRating,1.0,5292,0.0,BoxScoreAdvancedV3,offensiveRating,off_rating,y,exact
+team,estimatedDefensiveRating,0.0176,5292,0.0,BoxScoreAdvancedV3,defensiveRating,def_rating,y,no match
+team,defensiveRating,1.0,5292,0.0,BoxScoreAdvancedV3,defensiveRating,def_rating,y,exact
+team,estimatedNetRating,0.0117,5292,0.0,BoxScoreTraditionalV3,plusMinusPoints,plus_minus,y,no match
+team,netRating,1.0,5292,0.0,BoxScoreAdvancedV3,netRating,net_rating,y,exact
+team,assistPercentage,1.0,5292,0.0,BoxScoreAdvancedV3,assistPercentage,ast_pct,y,exact
+team,assistToTurnoverRatio,1.0,5292,0.0,BoxScoreAdvancedV3,assistToTurnover,ast_to,y,exact
+team,assistRatio,1.0,5292,0.0,BoxScoreAdvancedV3,assistRatio,ast_ratio,y,exact
+team,offensiveReboundPercentage,1.0,4495,0.1506,BoxScoreAdvancedV3,offensiveReboundPercentage,oreb_pct,y,exact
+team,defensiveReboundPercentage,1.0,4497,0.1502,BoxScoreAdvancedV3,defensiveReboundPercentage,dreb_pct,y,exact
+team,reboundPercentage,1.0,3820,0.2782,BoxScoreAdvancedV3,reboundPercentage,reb_pct,y,exact
+team,teamTurnoverPercentage,1.0,5292,0.0,BoxScoreFourFactorsV3,teamTurnoverPercentage,tm_tov_pct,y,exact
+team,effectiveFieldGoalPercentage,1.0,5292,0.0,BoxScoreAdvancedV3,effectiveFieldGoalPercentage,efg_pct,y,exact
+team,trueShootingPercentage,1.0,5292,0.0,BoxScoreAdvancedV3,trueShootingPercentage,ts_pct,y,exact
+team,estimatedPace,0.0227,5292,0.0,BoxScoreAdvancedV3,pace,pace,y,no match
+team,pace,1.0,5292,0.0,BoxScoreAdvancedV3,pace,pace,y,exact
+team,pacePer40,1.0,5292,0.0,BoxScoreAdvancedV3,pacePer40,pace_per40,n,exact
+team,possessions,1.0,5292,0.0,BoxScoreAdvancedV3,possessions,poss,y,exact
+team,playerImpactEstimate,1.0,5292,0.0,BoxScoreAdvancedV3,PIE,pie,y,exact
+team,pointsOffTurnovers,1.0,5292,0.0,BoxScoreMiscV3,pointsOffTurnovers,pts_off_tov,y,exact
+team,opponentPointsOffTurnovers,1.0,5292,0.0,BoxScoreMiscV3,oppPointsOffTurnovers,opp_pts_off_tov,y,exact
+team,opponentPointsSecondChance,1.0,5292,0.0,BoxScoreMiscV3,oppPointsSecondChance,opp_pts_2nd_chance,y,exact
+team,opponentPointsFastBreak,1.0,5292,0.0,BoxScoreMiscV3,oppPointsFastBreak,opp_pts_fb,y,exact
+team,opponentPointsInPaint,1.0,5292,0.0,BoxScoreMiscV3,oppPointsPaint,opp_pts_paint,y,exact
+team,percentFieldGoalAttempts2Point,1.0,5292,0.0,BoxScoreScoringV3,percentageFieldGoalsAttempted2pt,pct_fga_2pt,y,exact
+team,percentFieldGoalAttempts3Point,1.0,5292,0.0,BoxScoreScoringV3,percentageFieldGoalsAttempted3pt,pct_fga_3pt,y,exact
+team,percentPoints2Point,1.0,5292,0.0,BoxScoreScoringV3,percentagePoints2pt,pct_pts_2pt,y,exact
+team,percentPoints2PointMidRange,1.0,5292,0.0,BoxScoreScoringV3,percentagePointsMidrange2pt,pct_pts_2pt_mr,y,exact
+team,percentPoints3Point,1.0,5292,0.0,BoxScoreScoringV3,percentagePoints3pt,pct_pts_3pt,y,exact
+team,percentPointsFastBreak,1.0,5292,0.0,BoxScoreScoringV3,percentagePointsFastBreak,pct_pts_fb,y,exact
+team,percentPointsFreeThrow,1.0,5292,0.0,BoxScoreScoringV3,percentagePointsFreeThrow,pct_pts_ft,y,exact
+team,percentPointsOffTurnovers,1.0,5292,0.0,BoxScoreScoringV3,percentagePointsOffTurnovers,pct_pts_off_tov,y,exact
+team,percentPointsInPaint,1.0,5292,0.0,BoxScoreScoringV3,percentagePointsPaint,pct_pts_paint,y,exact
+team,percentAssisted2PointMade,1.0,5292,0.0,BoxScoreScoringV3,percentageAssisted2pt,pct_ast_2pm,y,exact
+team,percentUnassisted2PointMade,1.0,5292,0.0,BoxScoreScoringV3,percentageUnassisted2pt,pct_uast_2pm,y,exact
+team,percentAssisted3PointMade,1.0,5292,0.0,BoxScoreScoringV3,percentageAssisted3pt,pct_ast_3pm,y,exact
+team,percentUnassisted3PointMade,1.0,5292,0.0,BoxScoreScoringV3,percentageUnassisted3pt,pct_uast_3pm,y,exact
+team,percentAssistedFieldGoalsMade,1.0,5292,0.0,BoxScoreAdvancedV3,assistPercentage,ast_pct,y,exact
+team,percentUnassistedFieldGoalsMade,1.0,5292,0.0,BoxScoreScoringV3,percentageUnassistedFGM,pct_uast_fgm,y,exact
+team,freeThrowAttemptRate,1.0,5292,0.0,BoxScoreFourFactorsV3,freeThrowAttemptRate,fta_rate,y,exact
+team,opponentEffectiveFieldGoalPercentage,1.0,5292,0.0,BoxScoreFourFactorsV3,oppEffectiveFieldGoalPercentage,opp_efg_pct,y,exact
+team,opponentFreeThrowAttemptRate,1.0,5292,0.0,BoxScoreFourFactorsV3,oppFreeThrowAttemptRate,opp_fta_rate,y,exact
+team,opponentTurnoverPercentage,1.0,5292,0.0,BoxScoreFourFactorsV3,oppTeamTurnoverPercentage,opp_tov_pct,y,exact
+team,opponentOffensiveReboundPercentage,1.0,4497,0.1502,BoxScoreFourFactorsV3,oppOffensiveReboundPercentage,opp_oreb_pct,y,exact

@@ -11,4 +11,8 @@ season_types:
 bubble:
   season: "2019-20"
   from_date: "2020-07-30"
-  verified: false
+  verified: true   # 2026-12-05: exactly 88 games from 2020-07-30 to 2020-08-14 in LeagueGameLog
+
+# Neutral-site games: both LeagueGameLog rows say "X @ Y" (no "vs."). User decision 2026-12-05: remove them.
+# The removed games are listed in reports/excluded_neutral_site_games.csv.
+exclude_neutral_site: true
