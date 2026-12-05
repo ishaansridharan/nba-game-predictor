@@ -3,37 +3,42 @@ import pytest
 from src.clean.availability import classify
 
 
-@pytest.mark.parametrize("comment, status", [
-    ("", "played"), (None, "played"), ("   ", "played"),
-    ("DNP - Coach's Decision", "coach_decision"),
-    ("DNP - Injury/Illness", "out"),
-    ("DND - Injury/Illness", "out"),
-    ("DND - Left Foot Stress Fracture", "out"),
-    ("DND - Right Retinal Contusion", "out"),
-    ("DND - Right Shoulder Injury", "out"),
-    ("DND - Sore Shoulder", "out"),
-    ("NWT - Upper Respiratory Infection", "out"),
-    ("NWT - Personal Reasons", "out"),
-    ("NWT_LEAGUE_SUSPENSION", "out"),
-    ("Inactive - Injury/Illness", "out"),
-    ("Inactive - Not With Team", "out"),
-    ("DND_COACH", "coach_decision"),
-    ("DND - Sports Hernia", "out"),
-    ("DND - Food Poisioning", "out"),
-    ("DND - Right Inferior Orbital Wall Fractu", "out"),
-    ("DND-Return to Competition Reconditioning", "unclassified"),   # user decision pending
-    ("DND_HEALTH_AND_SAFETY_PROTOCOLS", "unclassified"),           # user decision pending
-    ("Inactive - G League - Two-Way", "unclassified"),             # user decision pending
-    ("DNP_PERSONAL", "unclassified"),
-    ("DND - Trade", "unclassified"),
-    ("DNP - Rest", "unclassified"),          # neither rule covers rest: left for the user
-    ("Something new", "unclassified"),
+@pytest.mark.parametrize("comment, expected", [
+    ("", ("played", "")), (None, ("played", "")), ("   ", ("played", "")),
+    ("DNP - Coach's Decision", ("coach_decision", "")),
+    ("DND_COACH", ("coach_decision", "")),
+    ("DNP - Injury/Illness", ("out", "injury_illness")),
+    ("DND - Injury/Illness", ("out", "injury_illness")),
+    ("Inactive - Injury/Illness", ("out", "injury_illness")),
+    ("DND - Left Foot Stress Fracture", ("out", "injury_illness")),
+    ("DND - Right Retinal Contusion", ("out", "injury_illness")),
+    ("DND - Sore Shoulder", ("out", "injury_illness")),
+    ("DND - Sports Hernia", ("out", "injury_illness")),
+    ("DND - Food Poisioning", ("out", "injury_illness")),
+    ("DND - Right Inferior Orbital Wall Fractu", ("out", "injury_illness")),
+    ("DND - Left Great Toe Soreness/Rest", ("out", "injury_illness")),   # injury wins over rest
+    ("DND - Cold", ("out", "injury_illness")),
+    ("NWT - Upper Respiratory Infection", ("out", "injury_illness")),
+    ("DND - Concussion Protocol", ("out", "injury_illness")),
+    ("DND-Return to Competition Reconditioning", ("out", "injury_management")),
+    ("DND - Planned Recovery Day", ("out", "injury_management")),
+    ("DND - Rest", ("out", "rest")),
+    ("NWT - Rest", ("out", "rest")),
+    ("DNP - Personal", ("out", "personal")),
+    ("NWT - Personal Reasons", ("out", "personal")),
+    ("DNP_PERSONAL", ("out", "personal")),
+    ("DND - Trade Pending", ("out", "trade")),
+    ("DNP_TRADE", ("out", "trade")),
+    ("Inactive - G League - Two-Way", ("out", "g_league")),
+    ("NWT - D-League assignment", ("out", "g_league")),
+    ("NWT_LEAGUE_SUSPENSION", ("out", "suspension")),
+    ("DNP - League Suspension", ("out", "suspension")),
+    ("DND_HEALTH_AND_SAFETY_PROTOCOLS", ("out", "health_protocols")),
+    ("NWT - Health and Safety Protocols", ("out", "health_protocols")),
+    ("Inactive - Not With Team", ("out", "not_with_team")),
+    ("NWT", ("out", "not_with_team")),
+    ("DND -", ("out", "other")),
+    ("Something new", ("out", "other")),
 ])
-def test_classify(comment, status):
-    assert classify(comment)[0] == status
-
-
-def test_reasons():
-    assert classify("NWT_LEAGUE_SUSPENSION") == ("out", "suspension")
-    assert classify("NWT - Personal Reasons") == ("out", "not_with_team")
-    assert classify("DND - Sore Shoulder") == ("out", "injury_illness")
+def test_classify(comment, expected):
+    assert classify(comment) == expected

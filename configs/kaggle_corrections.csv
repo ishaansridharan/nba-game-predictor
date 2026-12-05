@@ -1,0 +1,6 @@
+file,game_id,team_id,column,kaggle_value,corrected_value,evidence
+Games.csv,0021700732,,awayScore,103,102,player points sum 102; our LeagueGameLog 102; ESPN 102
+TeamStatistics.csv,0021700732,1610612756,teamScore,103,102,same game (Suns)
+TeamStatistics.csv,0021700732,1610612745,opponentScore,103,102,same game (Rockets' opponent score)
+TeamStatisticsExtended.csv,0021700732,1610612756,teamScore,103,102,same game (Suns)
+TeamStatisticsExtended.csv,0021700732,1610612745,opponentScore,103,102,same game (Rockets' opponent score)

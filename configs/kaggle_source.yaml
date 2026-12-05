@@ -1,0 +1,6 @@
+# Pinned Kaggle source (Phase K0 decision, 2026-12-05). Raw files: data/raw/kaggle/<ref>/v<version>/ (manifest.json has sha256).
+ref: eoinamoore/historical-nba-data-and-player-box-scores
+version: 566
+license: "CC0: Public Domain"
+files: [Games.csv, TeamStatistics.csv, TeamStatisticsExtended.csv, PlayerStatistics.csv, PlayerStatisticsExtended.csv,
+        Players.csv, TeamHistories.csv, LeagueSchedule26_27.csv]

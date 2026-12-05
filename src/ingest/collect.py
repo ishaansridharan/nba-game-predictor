@@ -150,9 +150,17 @@ def game_ids(team_log: pd.DataFrame | None = None) -> pd.DataFrame:
     return g.groupby("GAME_ID", as_index=False).agg(season=("season", "first"), date=("GAME_DATE", "first"))
 
 
-def collect_boxscores(fetcher: Fetcher, ids: list[str]):
-    jobs = [(ep, {"game_id": gid}) for gid in ids for ep in BOX_SCORES]
+def collect_boxscores(fetcher: Fetcher, ids: list[str], endpoints: list[str] | None = None):
+    jobs = [(ep, {"game_id": gid}) for gid in ids for ep in (endpoints or BOX_SCORES)]
     return run(fetcher, jobs, "box scores")
+
+
+def per_season_sample(n: int, from_season: str, seed: int) -> list[str]:
+    """n random games from each season starting at from_season (e.g. a validation sample)."""
+    g = game_ids()
+    g = g[g.season >= from_season]
+    return g.groupby("season", group_keys=False).apply(lambda d: d.sample(min(n, len(d)), random_state=seed)) \
+        .sort_values("GAME_ID").GAME_ID.tolist()
 
 
 def main(argv=None):
@@ -161,6 +169,10 @@ def main(argv=None):
     ap.add_argument("--sample", type=int, help="box scores: only this many random games (one per era included)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--games", nargs="*", help="box scores: explicit game ids")
+    ap.add_argument("--games-file", help="box scores: file with one game id per line (or space separated)")
+    ap.add_argument("--per-season", type=int, help="box scores: this many random games per season ...")
+    ap.add_argument("--from-season", default="2013-14", help="... from this season on")
+    ap.add_argument("--endpoints", nargs="+", choices=BOX_SCORES, help="box scores: only these endpoints")
     a = ap.parse_args(argv)
     f = Fetcher()
     try:
@@ -169,11 +181,15 @@ def main(argv=None):
         else:
             if a.games:
                 ids = a.games
+            elif a.games_file:
+                ids = open(a.games_file).read().split()
+            elif a.per_season:
+                ids = per_season_sample(a.per_season, a.from_season, a.seed)
             elif a.sample:
                 ids = game_ids().sample(a.sample, random_state=a.seed).GAME_ID.tolist()
             else:
                 ids = game_ids().GAME_ID.tolist()
-            collect_boxscores(f, ids)
+            collect_boxscores(f, ids, a.endpoints)
     except Paused as e:
         print("PAUSED:", e, file=sys.stderr)
         sys.exit(2)
