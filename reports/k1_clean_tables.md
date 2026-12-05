@@ -60,7 +60,7 @@ Games compared: {'2013-14..2015-16': 2646, '2016-17..2026-27': 110}. Share of ro
 | entity | column | 2013-14..2015-16 | 2016-17..2026-27 |
 |---|---|---|---|
 | player | plus_minus | 0.9886 | 0.9867 |
-| team | pts_2nd_chance | 1.0 | 0.9854 |
+| team | pts_2nd_chance | 1.0 | 0.9867 |
 | team | tov | 0.5551 | 0.469 |
 
 All 141 compared columns: median agreement {'2013-14..2015-16': 1.0, '2016-17..2026-27': 1.0}.

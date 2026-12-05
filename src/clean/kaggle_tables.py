@@ -15,6 +15,10 @@ Rules (decisions in reports/k0_dataset_profile.md and the K0 checkpoint):
   - fixes: team tov = turnovers + turnoversTeam from 2024-25; player pct_pts_ft = ftm / pts;
     team plus_minus = pts - opp_pts; player oreb/dreb/reb pct for 2013-14..2016-17 from cached nba.com
     BoxScoreAdvancedV3 (Kaggle's are broken there); one wrong score fixed via configs/kaggle_corrections.csv
+  - gaps filled (K2 review, 2026-12-06): team oreb/dreb/reb pct 2013-14..2016-17 from BoxScoreAdvancedV3 and
+    opp_oreb_pct = 1 - dreb_pct, except where nba.com has 0.0 with rebounds > 0 (left empty, ~15 % of those seasons); 2021-22 team pts_fb / pts_paint / pts_2nd_chance from the opponent's opp_ columns;
+    team minutes from LeagueGameLog where Kaggle has none; player minutes from BoxScorePlayerTrackV3 where Kaggle
+    has 0 for a whole team (4 games in 2026-27)
   - outcome columns (scores, win, plus-minus, season record) are kept for targets and box-score history only;
     features must use them from earlier games only (Phase K2)
 """
@@ -36,6 +40,7 @@ OUT = "data/clean"
 DB = "data/nba.duckdb"
 REB_PCT_FROM_V3 = ("2013-14", "2014-15", "2015-16", "2016-17")
 TOV_PLUS_TEAM_FROM = "2024-25"
+MIRRORED = ["pts_fb", "pts_paint", "pts_2nd_chance", "pts_off_tov"]
 COUNTS = ["pts", "fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf"]
 
 
@@ -72,11 +77,27 @@ def build_games(team_log: pd.DataFrame) -> pd.DataFrame:
         "home_team_id": g.hometeamId.astype("int64"), "away_team_id": g.awayteamId.astype("int64"),
         "home_pts": g.homeScore.astype("int64"), "away_pts": g.awayScore.astype("int64"),
         "nba_cup": sub.isin(["in-season", "in-season-knockout"]) | g.gameType.str.contains("Cup", na=False),
-        "arena_city": g.arenaCity,
     })
+    # venue city from nba.com's season schedule (Kaggle has it only from 2024-25); bubble games are listed as Orlando
+    venues = venues_from_schedule(sorted(out.season.unique()))
+    out["arena_city"] = out.game_id.map(venues)
+    assert out.arena_city.notna().all(), f"{out.arena_city.isna().sum()} games without a venue in the cached schedule"
     out["home_win"] = out.home_pts > out.away_pts
     out["bubble"] = (out.season == bub["season"]) & (pd.to_datetime(out.game_date) >= pd.Timestamp(bub["from_date"]))
     return out.sort_values(["game_date", "game_id"]).reset_index(drop=True)
+
+
+def venues_from_schedule(seasons: list[str]) -> pd.Series:
+    """game_id -> arena city, from cached nba.com ScheduleLeagueV2 (one request per season; cache only)."""
+    f = Fetcher(client=None)
+    out = {}
+    for s in seasons:
+        params = {"league_id": "00", "season": s}
+        assert f.is_cached("ScheduleLeagueV2", params), f"schedule for {s} not cached"
+        for day in f.fetch("ScheduleLeagueV2", params)["leagueSchedule"]["gameDates"]:
+            for x in day["games"]:
+                out[x["gameId"]] = str(x["arenaCity"]).split(",")[0].strip()   # "Mexico City, Mexico" -> "Mexico City"
+    return pd.Series(out)
 
 
 # ------------------------------------------------------------------------------------------------ players
@@ -212,6 +233,16 @@ def build_player_games(games: pd.DataFrame, player_log: pd.DataFrame) -> pd.Data
     p.loc[played, "min"] = p.loc[played, "min"].fillna(0)
 
     # fixes
+    # whole team at 0 minutes (a few 2026-27 games in Kaggle): minutes from nba.com's tracking box score
+    tot = p.loc[played].groupby(["game_id", "team_id"])["min"].transform("sum")
+    zero_games = sorted(p.loc[played].loc[tot == 0, "game_id"].unique())
+    if zero_games:
+        mv = minutes_from_v3(zero_games)
+        p = p.merge(mv, on=["game_id", "player_id"], how="left")
+        fix = p.game_id.isin(zero_games) & played & p.min_v3.notna()
+        p.loc[fix, "min"] = p.loc[fix, "min_v3"]
+        p = p.drop(columns="min_v3")
+        print(f"player minutes filled from nba.com for {len(zero_games)} games ({int(fix.sum())} rows)")
     p["pct_pts_ft"] = np.where(p.pts > 0, p.ftm / p.pts.where(p.pts > 0), 0.0).round(3)
     early = p.season.isin(REB_PCT_FROM_V3)
     v3a = reb_pct_from_v3(sorted(p.loc[early, "game_id"].unique()))
@@ -254,8 +285,39 @@ def tracking_from_v3(game_ids: list[str]) -> dict[str, pd.DataFrame]:
                  if v else None) for ds, v in out.items()}
 
 
+def minutes_from_v3(game_ids: list[str]) -> pd.DataFrame:
+    """Player minutes (decimal) from cached BoxScorePlayerTrackV3 ("MM:SS"), cache only."""
+    f = Fetcher(client=None)
+    rows = []
+    for g in game_ids:
+        if not f.is_cached("BoxScorePlayerTrackV3", {"game_id": g}):
+            continue
+        ds = result_sets("BoxScorePlayerTrackV3", f.fetch("BoxScorePlayerTrackV3", {"game_id": g}))["PlayerStats"]
+        d = pd.DataFrame(ds["data"], columns=ds["headers"]).drop_duplicates("personId")
+        mm = d["minutes"].fillna("").astype(str).str.extract(r"^(\d+):(\d+)")
+        rows.append(pd.DataFrame({"game_id": g, "player_id": d.personId.astype("int64"),
+                                  "min_v3": (mm[0].astype(float) + mm[1].astype(float) / 60).round(2)}))
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["game_id", "player_id", "min_v3"])
+
+
+def team_reb_pct_from_v3(game_ids: list[str]) -> pd.DataFrame:
+    """Team oreb/dreb/reb pct from cached BoxScoreAdvancedV3 (cache only)."""
+    f = Fetcher(client=None)
+    rows = []
+    for g in game_ids:
+        if not f.is_cached("BoxScoreAdvancedV3", {"game_id": g}):
+            continue
+        ds = result_sets("BoxScoreAdvancedV3", f.fetch("BoxScoreAdvancedV3", {"game_id": g}))["TeamStats"]
+        d = pd.DataFrame(ds["data"], columns=ds["headers"])
+        rows.append(pd.DataFrame({"game_id": g, "team_id": d.teamId.astype("int64"),
+                                  "oreb_pct_v3": d.offensiveReboundPercentage, "dreb_pct_v3": d.defensiveReboundPercentage,
+                                  "reb_pct_v3": d.reboundPercentage}))
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(
+        columns=["game_id", "team_id", "oreb_pct_v3", "dreb_pct_v3", "reb_pct_v3"])
+
+
 # ------------------------------------------------------------------------------------------------ teams
-def build_team_games(games: pd.DataFrame, player_games: pd.DataFrame) -> pd.DataFrame:
+def build_team_games(games: pd.DataFrame, player_games: pd.DataFrame, team_log: pd.DataFrame) -> pd.DataFrame:
     t = load("TeamStatisticsExtended.csv")
     t = t[t.gid.isin(games.game_id)]
     cmap = column_map("team")
@@ -266,6 +328,27 @@ def build_team_games(games: pd.DataFrame, player_games: pd.DataFrame) -> pd.Data
     out["win"] = out["win"].astype(bool)
     # team turnovers: from 2024-25 Kaggle's `turnovers` leaves out team turnovers
     out["tov"] = np.where(out.season >= TOV_PLUS_TEAM_FROM, t.turnovers + t.turnoversTeam.fillna(0), t.turnovers)
+    # gaps: team minutes from nba.com's game log; 2021-22 fast-break / paint / second-chance points from the opponent's
+    # "opp_" columns (the same numbers); 2013-14..2016-17 team rebound % from nba.com BoxScoreAdvancedV3
+    lt = team_log.assign(game_id=team_log.GAME_ID, team_id=team_log.TEAM_ID.astype("int64")) \
+        .set_index(["game_id", "team_id"])["MIN"].astype(float)
+    key = pd.MultiIndex.from_frame(out[["game_id", "team_id"]])
+    out["min"] = out["min"].fillna(pd.Series(lt.reindex(key).to_numpy(), index=out.index))
+    mirror = out[["game_id", "team_id"] + [f"opp_{c}" for c in MIRRORED]].rename(columns={"team_id": "opponent_team_id"})
+    m = out[["game_id", "opponent_team_id"]].merge(mirror, on=["game_id", "opponent_team_id"], how="left")
+    for c in MIRRORED:
+        out[c] = out[c].fillna(pd.Series(m[f"opp_{c}"].to_numpy(), index=out.index))
+    need = out[["oreb_pct", "dreb_pct", "reb_pct"]].isna().any(axis=1)
+    if need.any():
+        v3 = team_reb_pct_from_v3(sorted(out.loc[need, "game_id"].unique()))
+        m = out[["game_id", "team_id"]].merge(v3, on=["game_id", "team_id"], how="left")
+        for c in ("oreb_pct", "dreb_pct", "reb_pct"):
+            out[c] = out[c].fillna(pd.Series(m[f"{c}_v3"].to_numpy(), index=out.index))
+    # nba.com itself has 0.0 for these in ~15 % of 2013-14..2016-17 team-games (with rebounds > 0) and so does the
+    # opponent's mirror value: unrecoverable (nba.com's rebound % come from play-by-play), so left empty
+    for c, n in (("oreb_pct", "oreb"), ("dreb_pct", "dreb"), ("reb_pct", "reb")):
+        out.loc[(out[c] == 0) & (out[n] > 0), c] = np.nan
+    out["opp_oreb_pct"] = out.opp_oreb_pct.fillna((1 - out.dreb_pct).round(3))
     opp = out[["game_id", "team_id", "pts"]].rename(columns={"team_id": "opponent_team_id", "pts": "opp_pts"})
     out = out.merge(opp, on=["game_id", "opponent_team_id"])
     out["plus_minus"] = out.pts - out.opp_pts
@@ -305,7 +388,7 @@ def main():
     team_log = pd.read_parquet("data/interim/league_game_log_team.parquet")
     games = build_games(team_log)
     player_games = build_player_games(games, pd.read_parquet("data/interim/league_game_log_player.parquet"))
-    team_games = build_team_games(games, player_games)
+    team_games = build_team_games(games, player_games, team_log)
     trk = tracking_from_v3(games.game_id.tolist())
     if trk["PlayerStats"] is not None:
         player_games = player_games.merge(trk["PlayerStats"], on=["game_id", "player_id"], how="left")

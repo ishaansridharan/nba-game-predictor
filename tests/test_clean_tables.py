@@ -104,3 +104,22 @@ def test_fixed_columns(t):
 
 def test_bubble_flag(t):
     assert t["games"].bubble.sum() == 88
+
+
+def test_no_gaps_in_team_columns_used_by_features(t):
+    """Columns that were empty for whole seasons in Kaggle are filled (see src/clean/kaggle_tables.py)."""
+    tg = t["team_games"]
+    cols = ["min", "pts_fb", "pts_paint", "pts_2nd_chance", "pts_off_tov"]
+    assert tg[cols].isna().sum().sum() == 0, tg[cols].isna().sum()[lambda s: s > 0]
+    # team rebound %: empty only where nba.com has a broken 0.0 (2013-14..2016-17), never 0 with rebounds > 0
+    reb = ["oreb_pct", "dreb_pct", "reb_pct", "opp_oreb_pct"]
+    assert tg.loc[tg.season >= "2017-18", reb].notna().all().all()
+    assert (tg.loc[tg.season < "2017-18", reb].isna().mean() < 0.35).all()
+    for c, n in (("oreb_pct", "oreb"), ("dreb_pct", "dreb"), ("reb_pct", "reb")):
+        assert not ((tg[c] == 0) & (tg[n] > 0)).any(), c
+
+
+def test_no_team_with_zero_minutes(t):
+    pl = t["player_games"]
+    tot = pl[pl.status == "played"].groupby(["game_id", "team_id"])["min"].sum()
+    assert (tot > 0).all(), tot[tot == 0].head()

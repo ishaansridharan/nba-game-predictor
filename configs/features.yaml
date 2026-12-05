@@ -1,0 +1,43 @@
+# Phase K2 feature settings. Decisions dated; change them here, not in code.
+
+# Rolling windows (fixed decision): over the entity's played games in the same season, strictly before the game date.
+windows:
+  l5: 5          # last 5 games
+  l10: 10        # last 10 games
+  std: null      # season to date
+  ewm8: 8        # exponentially weighted mean, half-life 8 games
+
+# Early-season blend (step 3.6), proposed 2026-12-06, user said "continue with recommendations":
+#   blended = (n * this_season + k * last_season) / (n + k), n = games played this season before the game.
+#   No last season (rookies, 2013-14): this season's value alone. No game yet this season: last season's value.
+blend_k: 10
+
+# Elo (step 3.3), approved 2026-12-06: K 20, home advantage, 75 % carried into the next season.
+elo:
+  k: 20
+  home_advantage: 100           # Elo points added to the home team
+  bubble_home_advantage: 0      # 2019-20 bubble games had no home crowd
+  carryover: 0.75               # new season: 0.75 * rating + 0.25 * mean
+  mean: 1505
+  initial: 1505                 # every team starts 2013-14 at the mean (first season is a warm-up)
+  # margin-of-victory multiplier: ((|margin| + 3) ** 0.8) / (7.5 + 0.006 * winner's pre-game Elo lead incl. home advantage)
+
+# Schedule (step 3.3), approved 2026-12-06: rest days, back-to-backs and travel distance.
+schedule:
+  rest_cap_days: 7              # days since the team's previous game this season, capped; first game of a season = cap
+  recent_days: 7                # "games in the last 7 days" and "km travelled in the last 7 days"
+  venues: configs/venue_cities.csv   # city coordinates (city centre / arena, written by hand) and standard UTC offset
+
+# Positions (step 3.4), approved 2026-12-06: guard / forward / center from Players.csv flags (current, not per season).
+#   A player with two flags counts half to each. No flag (24 players): a third each. (Using his most common
+#   starting position was rejected: the K2 truncation test showed it uses starts after the game.)
+positions: [G, F, C]
+
+# Availability (step 3.5): a player is out for his team's game if he played for that team earlier this season, has not
+# played for another team since, and is not active in the game (listed as out, or not in the box score at all).
+# Weight: his minutes EWM (half-life 8, across seasons) as of his last game. Coach's decision = active, not out.
+availability:
+  minutes_halflife: 8
+
+# Matchup (step 3.4): the opponent's rolling points, rebounds, assists, 3-pointers and minutes allowed to each position.
+matchup_stats: [pts, reb, ast, fg3m, min]
