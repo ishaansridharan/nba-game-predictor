@@ -1,0 +1,42 @@
+{
+  "features_dir": "/kaggle/input/datasets/<kaggle-user>/nba-predictor-features",
+  "code_dir": "/kaggle/input/datasets/<kaggle-user>/nba-predictor-code",
+  "input_listing": [
+    "configs",
+    "provenance.json",
+    "requirements.txt",
+    "src"
+  ],
+  "features": {
+    "git_commit": "dedf2beb62a2",
+    "files_ok": 4,
+    "problems": []
+  },
+  "code": {
+    "git_commit": "dedf2beb62a2",
+    "files_ok": 33,
+    "problems": []
+  },
+  "import": {
+    "windows": "/kaggle/input/datasets/<kaggle-user>/nba-predictor-code/src/features/windows.py",
+    "team_stats": 122,
+    "player_stats": 97
+  },
+  "tables": {
+    "game_features": [
+      15983,
+      1268
+    ],
+    "player_rows": 411803,
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "python": "3.13.18"
+  }
+}
+K3 CHECK PASSED
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 291354 bytes to __results__.html
