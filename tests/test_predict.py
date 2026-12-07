@@ -70,18 +70,21 @@ def test_availability_rules():
             rows.append((gid, s, day, 1, 4, "D", "d", "played", None))
             rows.append((gid, s, day, 1, 5, "E", "e", "played", None))
     rows.append(("x9", s, d[2], 2, 5, "E", "e", "played", None))           # player 5 now plays for team 2
+    rows.append(("g1", s, d[0], 1, 7, "G", "g", "played", None))           # 7: injured since g1, not listed, DTD
     pg = _pg(rows)
     up = pd.DataFrame({"game_id": ["u1"], "season": [s], "game_date": [date(2026, 12, 6)], "home_team_id": [1],
                        "away_team_id": [3]})
-    report = pd.DataFrame({"player_id": [6, 3], "status": ["Out", "Day To Day"], "game_date": [None, None]})
+    report = pd.DataFrame({"player_id": [6, 3, 7], "status": ["Out", "Day To Day", "Day To Day"],
+                           "game_date": [None, None, None]})
     a = availability(pg, up, report, CFG, "sportradar")
     a = a[a.team_id == 1].set_index("player_id")
-    assert set(a.index) == {1, 2, 3, 4, 6}                                      # 5 left for team 2
+    assert set(a.index) == {1, 2, 3, 4, 6, 7}                                   # 5 left for team 2
     assert a.loc[1, "status"] == "active"
     assert a.loc[2, "status"] == "out" and "g_league" in a.loc[2, "absence_reason"]
     assert a.loc[3, "status"] == "active" and a.loc[3, "uncertain"]            # injured last game, day to day now
     assert a.loc[4, "status"] == "out" and "not listed" in a.loc[4, "absence_reason"]
     assert a.loc[6, "status"] == "out" and "injury report" in a.loc[6, "absence_reason"]
+    assert a.loc[7, "status"] == "active" and a.loc[7, "uncertain"]            # the report decides first
 
 
 # ------------------------------------------------------------------------------------------------ injury reports

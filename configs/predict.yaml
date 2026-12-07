@@ -13,12 +13,16 @@ injuries:
     sportradar: [Day To Day]
     nbacom: [Questionable]
 
-# Availability of the rest of the pool (players who played for the team earlier this season and not for another
-# team since: the same pool as the training features). Their latest listing in the team's last `recent_games`
-# games decides, the way the box score would have:
-#   not listed in any of them                       -> out (released, assigned, away from the team)
-#   latest listing played / coach's decision        -> active, unless the injury report says out
-#   latest listing out for one of keep_out_reasons  -> out (G League, suspension, personal, ...)
-#   latest listing out for injury, illness or rest  -> active, unless the injury report says out
+# Availability of the pool (players who played for the team earlier this season and not for another team since:
+# the same pool as the training features), in this order:
+#   on the injury report with an out status         -> out
+#   on the injury report with another status        -> active (flagged uncertain for the statuses above)
+#   not on the report: latest listing in the team's last `recent_games` games, the way the box score would have:
+#     not listed in any of them                     -> out (released, assigned, away from the team)
+#     played / coach's decision                     -> active
+#     out for one of keep_out_reasons               -> out (G League, suspension, personal, ...)
+#     out for injury, illness or rest               -> active (no longer on the report)
+# (2026-12-07 dry run: injured players are not always listed in Kaggle's recent box scores, so the report must
+# decide before the "not listed" rule, or day-to-day stars such as Curry would be counted out.)
 recent_games: 3
 keep_out_reasons: [g_league, not_with_team, suspension, personal, trade, inactive, health_protocols, other]

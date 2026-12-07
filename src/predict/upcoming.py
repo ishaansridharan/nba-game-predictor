@@ -87,10 +87,12 @@ def availability(player_games: pd.DataFrame, upcoming: pd.DataFrame, injuries: p
         latest = listed.sort_values("game_date").drop_duplicates("player_id", keep="last").set_index("player_id")
         for r in p.itertuples(index=False):
             report = lookup(int(r.player_id), t.game_date)
-            if r.player_id not in latest.index:
-                status, reason = "out", "not listed in recent games"
-            elif report in out_st:
+            if report in out_st:                       # the injury report decides first
                 status, reason = "out", f"injury report: {report}"
+            elif report is not None:                   # on the report but not out (day to day, questionable, ...)
+                status, reason = "active", f"injury report: {report}"
+            elif r.player_id not in latest.index:
+                status, reason = "out", "not listed in recent games"
             elif (latest.at[r.player_id, "status"] == "out"
                   and latest.at[r.player_id, "absence_reason"] in cfg["keep_out_reasons"]):
                 status, reason = "out", f"latest listing: {latest.at[r.player_id, 'absence_reason']}"
