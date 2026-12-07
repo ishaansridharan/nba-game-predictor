@@ -114,6 +114,16 @@ class Out:
             df.to_parquet(os.path.join(f, f"k4_{stage}_{name}_predictions.parquet"), index=False)
 
 
+def edge_warnings(values: dict[str, list], chosen: dict) -> list[str]:
+    """Numeric settings chosen at the smallest or largest value tried (the best may lie outside the range)."""
+    out = []
+    for k, vals in values.items():
+        nums = [v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool)]
+        if len(nums) > 1 and chosen.get(k) in (min(nums), max(nums)):
+            out.append(f"{k} = {chosen[k]} is at the {'low' if chosen[k] == min(nums) else 'high'} end of {nums}")
+    return out
+
+
 def metric_table(rows: list[dict], model: str, target: str, split: str) -> pd.DataFrame:
     df = pd.DataFrame([r for r in rows if r["model"] == model and r["target"] == target and r["split"] == split])
     keep = [c for c in ("method", "n", "log_loss", "brier", "accuracy", "ece", "mae", "rmse", "r2", "bias",
@@ -192,6 +202,8 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
             log(f"game {target}: tuning lightgbm ({len(L.grid(gc['lightgbm']))} combinations)")
             best_l, gt, booster = L.tune_lgbm(task, gc["lightgbm"], Xfit, y, Xev[first], yv, seed, threads)
             result["game"][target] = {lin_name: best_v, "lightgbm": {**best_l, "n_train": len(fit)}}
+            edges = edge_warnings({lin_name: values, **gc["lightgbm"]["grid"]}, {lin_name: best_v, **best_l["combo"]})
+            result["game"][target]["edge_warnings"] = edges
             out.tuning += [lt.assign(model="game", target=target, method=lin_name),
                            gt.assign(model="game", target=target, method="lightgbm")]
         else:
@@ -220,6 +232,8 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
                f"{lin_name}: {'C' if task == 'binary' else 'alpha'} = {best_v} "
                f"(converged: {lin.converged_}); "
                f"LightGBM: {result['game'][target]['lightgbm']}.", "")
+        for w in result["game"][target].get("edge_warnings", []):
+            out.md(f"- **Edge of the tuning range:** {w}.")
         for split in evals:
             out.md(f"**{split}**", "", md_table(metric_table(out.rows, "game", target, split)), "")
         if task == "binary":
@@ -309,6 +323,9 @@ def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, resul
             log(f"player {target}: tuning lightgbm ({len(L.grid(pc['lightgbm']))} combinations)")
             best_l, gt, booster = L.tune_lgbm("regression", pc["lightgbm"], Xfit, y, Xev[first], yv, seed, threads)
             result["player"][target] = {"ridge": best_v, "lightgbm": {**best_l, "n_train": n_fit}}
+            edges = edge_warnings({"ridge": pc["ridge_alpha"], **pc["lightgbm"]["grid"]},
+                                  {"ridge": best_v, **best_l["combo"]})
+            result["player"][target]["edge_warnings"] = edges
             out.tuning += [lt.assign(model="player", target=target, method="ridge"),
                            gt.assign(model="player", target=target, method="lightgbm")]
         else:
@@ -330,6 +347,8 @@ def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, resul
                 if split in pred_frames:
                     pred_frames[split][f"{target}__{n}"] = np.asarray(pr, "float32")
         out.md(f"### {target}", "", f"ridge alpha = {best_v}; LightGBM: {result['player'][target]['lightgbm']}.", "")
+        for w in result["player"][target].get("edge_warnings", []):
+            out.md(f"- **Edge of the tuning range:** {w}.")
         for split in keep_eval:
             out.md(f"**{split}**", "", md_table(metric_table(out.rows, "player", target, split)), "")
         out.md(f"Top LightGBM features by gain ({target}):", "", md_table(L.importance(booster, cols, 10), 3), "")

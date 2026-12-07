@@ -147,3 +147,10 @@ def test_both_stages_end_to_end(tmp_path):
     with pytest.raises(SystemExit):
         train.run("test", "data/processed", str(tmp_path / "x"), choices_path=str(tmp_path / "bad.json"),
                   manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=cfg)
+
+
+def test_edge_warnings_flag_choices_at_the_end_of_the_range():
+    w = train.edge_warnings({"C": [0.001, 0.01, 0.1], "objective": ["regression", "poisson"], "leaves": [31]},
+                            {"C": 0.001, "objective": "poisson", "leaves": 31})
+    assert w == ["C = 0.001 is at the low end of [0.001, 0.01, 0.1]"]
+    assert train.edge_warnings({"C": [0.001, 0.01, 0.1]}, {"C": 0.01}) == []

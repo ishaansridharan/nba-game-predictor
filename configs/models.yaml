@@ -17,12 +17,13 @@ game:
   regression: [margin, total]
   # baselines: home_rate (training home-win rate) and elo (logistic / linear regression on logit(elo_prob_home));
   # total also gets season_pts (home_pts_std + away_pts_std) and every regression target a constant (training mean)
-  logistic_C: [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+  # 2026-12-07: first validate run chose C = 0.0003, the smallest value tried -> range extended downwards
+  logistic_C: [0.00001, 0.00003, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1]
   ridge_alpha: [10, 100, 1000, 3000, 10000, 30000, 100000]
   lightgbm:
     fixed: {learning_rate: 0.02, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 5000,
             early_stopping: 200}
-    grid: {num_leaves: [4, 8, 16], min_child_samples: [20, 100], feature_fraction: [0.2, 0.5]}
+    grid: {num_leaves: [2, 4, 8, 16], min_child_samples: [20, 100], feature_fraction: [0.2, 0.5]}
   walk_forward: ["2016-17", "2022-23"]   # each season scored by models trained on every earlier season
 
 player:
@@ -30,11 +31,11 @@ player:
   targets: [min, pts, reb, ast, fg3m]
   # coach's decision = available but did not play: minutes are 0 and so are pts/reb/ast/fg3m
   # baselines: constant (training mean) and ewm8 (the player's own <stat>_ewm8, training mean where missing)
-  ridge_alpha: [1, 10, 100, 1000, 10000]
+  ridge_alpha: [0.01, 0.1, 1, 10, 100, 1000]     # first run chose 1, the smallest value tried
   lightgbm:
     fixed: {learning_rate: 0.05, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 3000,
             early_stopping: 100, feature_fraction: 0.5, min_child_samples: 100}
-    grid: {num_leaves: [31, 127], objective: [regression, poisson]}
+    grid: {num_leaves: [15, 31, 127], objective: [regression, poisson]}   # first run chose 31, the smallest
 
 calibration_bins: 10
 seed: 0
