@@ -1,0 +1,149 @@
+{
+  "split": {
+    "train": [
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22"
+    ],
+    "validation": [
+      "2022-23"
+    ],
+    "test": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "live": [
+      "2026-27"
+    ]
+  },
+  "game": {
+    "home_win": {
+      "logistic": 0.0003,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.2,
+          "min_child_samples": 100,
+          "num_leaves": 8
+        },
+        "rounds": 453,
+        "n_train": 10749
+      },
+      "edge_warnings": [
+        "min_child_samples = 100 is at the high end of [20, 100]",
+        "feature_fraction = 0.2 is at the low end of [0.2, 0.5]"
+      ]
+    },
+    "margin": {
+      "ridge": 10000.0,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.5,
+          "min_child_samples": 100,
+          "num_leaves": 8
+        },
+        "rounds": 251,
+        "n_train": 10749
+      },
+      "edge_warnings": [
+        "min_child_samples = 100 is at the high end of [20, 100]",
+        "feature_fraction = 0.5 is at the high end of [0.2, 0.5]"
+      ]
+    },
+    "total": {
+      "ridge": 10000.0,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.5,
+          "min_child_samples": 100,
+          "num_leaves": 4
+        },
+        "rounds": 698,
+        "n_train": 10749
+      },
+      "edge_warnings": [
+        "min_child_samples = 100 is at the high end of [20, 100]",
+        "feature_fraction = 0.5 is at the high end of [0.2, 0.5]"
+      ]
+    }
+  },
+  "player": {
+    "min": {
+      "ridge": 0.01,
+      "lightgbm": {
+        "combo": {
+          "num_leaves": 31,
+          "objective": "regression"
+        },
+        "rounds": 1084,
+        "n_train": 265836
+      },
+      "edge_warnings": [
+        "ridge = 0.01 is at the low end of [0.01, 0.1, 1, 10, 100, 1000]"
+      ]
+    },
+    "pts": {
+      "ridge": 0.01,
+      "lightgbm": {
+        "combo": {
+          "num_leaves": 31,
+          "objective": "poisson"
+        },
+        "rounds": 1272,
+        "n_train": 265836
+      },
+      "edge_warnings": [
+        "ridge = 0.01 is at the low end of [0.01, 0.1, 1, 10, 100, 1000]"
+      ]
+    },
+    "reb": {
+      "ridge": 0.01,
+      "lightgbm": {
+        "combo": {
+          "num_leaves": 15,
+          "objective": "poisson"
+        },
+        "rounds": 2299,
+        "n_train": 265836
+      },
+      "edge_warnings": [
+        "ridge = 0.01 is at the low end of [0.01, 0.1, 1, 10, 100, 1000]",
+        "num_leaves = 15 is at the low end of [15, 31, 127]"
+      ]
+    },
+    "ast": {
+      "ridge": 0.01,
+      "lightgbm": {
+        "combo": {
+          "num_leaves": 31,
+          "objective": "poisson"
+        },
+        "rounds": 674,
+        "n_train": 265836
+      },
+      "edge_warnings": [
+        "ridge = 0.01 is at the low end of [0.01, 0.1, 1, 10, 100, 1000]"
+      ]
+    },
+    "fg3m": {
+      "ridge": 1.0,
+      "lightgbm": {
+        "combo": {
+          "num_leaves": 31,
+          "objective": "poisson"
+        },
+        "rounds": 692,
+        "n_train": 265836
+      },
+      "edge_warnings": []
+    }
+  },
+  "made_at": "2026-12-07T15:12:27+00:00",
+  "player_frac": null
+}

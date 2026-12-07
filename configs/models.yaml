@@ -40,3 +40,9 @@ player:
 calibration_bins: 10
 seed: 0
 threads: 4                                # Kaggle notebook CPUs (probe 2026-12-06)
+
+# 2026-12-07 validate run 2 (reports/k4_validate.md) -> frozen in configs/k4_choices.json for the test stage.
+# Logistic C = 0.0003 is now an interior best. Remaining edge flags were left alone because their gain over the
+# neighbouring value is negligible: player ridge alpha 0.01 vs 0.1 (<= 0.03% RMSE; tends to plain least squares),
+# rebounds num_leaves 15 vs 31 (0.004%), game LightGBM min_child_samples / feature_fraction (two-value grids,
+# <= 0.0002 log loss, <= 0.002 points RMSE).
