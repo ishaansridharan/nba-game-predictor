@@ -1,0 +1,7 @@
+{
+  "stage": "validate",
+  "code_commit": "f7a5066d1f4a1e9b0b2142d97b97d5106d9a30f7",
+  "features_commit": "f7a5066d1f4a1e9b0b2142d97b97d5106d9a30f7",
+  "source_dataset": "eoinamoore/historical-nba-data-and-player-box-scores",
+  "source_version": 569
+}

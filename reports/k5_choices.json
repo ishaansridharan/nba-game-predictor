@@ -1,0 +1,83 @@
+{
+  "split": {
+    "train": [
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22"
+    ],
+    "validation": [
+      "2022-23"
+    ],
+    "test": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "live": [
+      "2026-27"
+    ]
+  },
+  "game": {
+    "home_win": {
+      "logistic": 0.0003,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.2,
+          "min_child_samples": 20,
+          "num_leaves": 4
+        },
+        "rounds": 663,
+        "n_train": 10749
+      },
+      "feature_view": "diff",
+      "edge_warnings": [
+        "min_child_samples = 20 is at the low end of [20, 100]",
+        "feature_fraction = 0.2 is at the low end of [0.2, 0.5]"
+      ]
+    },
+    "margin": {
+      "ridge": 10000.0,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.5,
+          "min_child_samples": 20,
+          "num_leaves": 4
+        },
+        "rounds": 668,
+        "n_train": 10749
+      },
+      "feature_view": "diff",
+      "edge_warnings": [
+        "min_child_samples = 20 is at the low end of [20, 100]",
+        "feature_fraction = 0.5 is at the high end of [0.2, 0.5]"
+      ]
+    },
+    "total": {
+      "ridge": 10000.0,
+      "lightgbm": {
+        "combo": {
+          "feature_fraction": 0.5,
+          "min_child_samples": 100,
+          "num_leaves": 4
+        },
+        "rounds": 662,
+        "n_train": 10749
+      },
+      "feature_view": "raw",
+      "edge_warnings": [
+        "min_child_samples = 100 is at the high end of [20, 100]",
+        "feature_fraction = 0.5 is at the high end of [0.2, 0.5]"
+      ]
+    }
+  },
+  "player": {},
+  "made_at": "2026-12-07T17:37:21+00:00",
+  "player_frac": null,
+  "only": "game"
+}
