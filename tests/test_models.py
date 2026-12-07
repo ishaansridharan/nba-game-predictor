@@ -127,6 +127,8 @@ def test_both_stages_end_to_end(tmp_path):
     cfg["player"].update(ridge_alpha=[100])
     cfg["player"]["lightgbm"]["grid"] = {"num_leaves": [15]}
     cfg["player"]["lightgbm"]["fixed"].update(max_rounds=100)
+    for part in ("game", "player"):     # networks are tested in the K6 part below
+        cfg[part].pop("nn", None)
     v, t = tmp_path / "v", tmp_path / "t"
     ch = train.run("validate", "data/processed", str(v), manifest_path="configs/features_manifest.csv",
                    player_frac=0.02, cfg=cfg)
@@ -147,6 +149,53 @@ def test_both_stages_end_to_end(tmp_path):
     with pytest.raises(SystemExit):
         train.run("test", "data/processed", str(tmp_path / "x"), choices_path=str(tmp_path / "bad.json"),
                   manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=cfg)
+
+
+@pytest.mark.skipif(not HAVE_FEATURES, reason="features not built")
+def test_k6_frozen_validate_tunes_only_networks_then_test_refits_them(tmp_path):
+    """K6 protocol: validate keeps a choices file's logistic/ridge/LightGBM settings and tunes only the networks;
+    test refits all of them on the same rows."""
+    pytest.importorskip("torch")
+    cfg = json.loads(json.dumps(CFG))
+    cfg["game"].update(walk_forward=["2022-23", "2022-23"])
+    cfg["game"]["nn"] = {"fixed": {"lr": 0.001, "batch_size": 256, "max_epochs": 3, "patience": 2, "tune_seeds": 1,
+                                   "refit_seeds": 1},
+                         "grid": {"width": [16], "depth": [1], "dropout": [0.2], "weight_decay": [0.01, 0.1]}}
+    cfg["player"]["nn"] = {"fixed": {"lr": 0.001, "batch_size": 512, "max_epochs": 2, "patience": 1, "tune_seeds": 1,
+                                     "refit_seeds": 1},
+                           "grid": {"width": [16], "depth": [1], "dropout": [0.1], "weight_decay": [0.0001]}}
+    frozen = json.load(open("configs/k5_choices.json"))
+    for t in frozen["game"]:                       # keep the test fast: fewer LightGBM rounds
+        frozen["game"][t]["lightgbm"]["rounds"] = 20
+    for t in frozen["player"]:
+        frozen["player"][t]["lightgbm"]["rounds"] = 20
+    json.dump(frozen, open(tmp_path / "frozen.json", "w"))
+    v, t = tmp_path / "v", tmp_path / "t"
+    ch = train.run("validate", "data/processed", str(v), manifest_path="configs/features_manifest.csv",
+                   player_frac=0.02, cfg=cfg, tag="k6", frozen_path=str(tmp_path / "frozen.json"))
+    assert ch["game"]["home_win"]["logistic"] == frozen["game"]["home_win"]["logistic"]
+    assert ch["game"]["home_win"]["lightgbm"] == frozen["game"]["home_win"]["lightgbm"]
+    assert ch["player"]["pts"]["lightgbm"] == frozen["player"]["pts"]["lightgbm"]
+    assert ch["game"]["margin"]["nn"]["combo"]["weight_decay"] in (0.01, 0.1)
+    assert ch["player"]["reb"]["nn"] == ch["player"]["pts"]["nn"]          # one network for every stat
+    tuning = pd.read_csv(v / "k6_validate_tuning.csv")
+    tuned = tuning[tuning.method_kind.isna()]                              # walk-forward rows are not tuning
+    assert set(tuned.method) == {"nn"}                                     # nothing else was re-tuned
+    assert "nn" in set(tuning[tuning.method_kind.eq("walk_forward")].method)
+    vm = pd.read_csv(v / "k6_validate_metrics.csv")
+    assert {"nn", "nn+k5", "logistic", "lightgbm", "elo"} <= set(vm[vm.target == "home_win"].method)
+    assert {"nn", "nn+k5"} <= set(vm[vm.target == "fg3m"].method)
+    with pytest.raises(SystemExit):
+        train.run("test", "data/processed", str(tmp_path / "x"), choices_path=str(v / "k6_choices.json"),
+                  manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=cfg, tag="k6",
+                  frozen_path=str(tmp_path / "frozen.json"))
+    train.run("test", "data/processed", str(t), choices_path=str(v / "k6_choices.json"),
+              manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=cfg, tag="k6")
+    tm = pd.read_csv(t / "k6_test_metrics.csv")
+    for target in ("home_win", "total", "min", "ast"):
+        assert {"nn", "nn+k5"} <= set(tm[(tm.target == target) & (tm.split == "test")].method)
+    nn_ll = tm[(tm.target == "home_win") & (tm.split == "test") & (tm.method == "nn")].log_loss.iat[0]
+    assert 0.5 < nn_ll < 0.75
 
 
 def test_edge_warnings_flag_choices_at_the_end_of_the_range():

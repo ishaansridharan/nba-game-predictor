@@ -29,6 +29,11 @@ game:
   # league-wide change in a stat cannot push predictions towards the home side. Total keeps both teams' values:
   # league-wide scoring changes are signal for totals.
   feature_view: {home_win: diff, margin: diff, total: raw}
+  # K6 (2026-12-08, user: "start k6 ... so it can be compared versus the k5 models"): one network per target, same
+  # inputs as above (src/models/nn.py). ~10,700 training games, so small networks with strong regularisation.
+  nn:
+    fixed: {lr: 0.001, batch_size: 128, max_epochs: 200, patience: 20, tune_seeds: 3, refit_seeds: 5}
+    grid: {width: [64, 256], depth: [1, 2], dropout: [0.2, 0.5], weight_decay: [0.001, 0.1]}
 
 player:
   statuses: [played, coach_decision]     # rows the model trains and predicts on; "out" players get no prediction
@@ -40,6 +45,11 @@ player:
     fixed: {learning_rate: 0.05, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 3000,
             early_stopping: 100, feature_fraction: 0.5, min_child_samples: 100}
     grid: {num_leaves: [15, 31, 127], objective: [regression, poisson]}   # first run chose 31, the smallest
+  # K6: one network for all five stats (shared hidden layers, one output each); ~266,000 training rows, one epoch
+  # ~5-15 s on Kaggle's 4 CPUs (probe 2026-12-08), hence one seed while tuning.
+  nn:
+    fixed: {lr: 0.001, batch_size: 1024, max_epochs: 60, patience: 5, tune_seeds: 1, refit_seeds: 3}
+    grid: {width: [256, 512], depth: [2, 3], dropout: [0.1, 0.3], weight_decay: [0.0001]}
 
 # Final models (K5, user accepted the K4 recommendation 2026-12-07): the method used for predictions per target.
 # The final stage saves both methods of every target; this says which one the predictions use.
@@ -55,3 +65,9 @@ threads: 4                                # Kaggle notebook CPUs (probe 2026-12-
 # neighbouring value is negligible: player ridge alpha 0.01 vs 0.1 (<= 0.03% RMSE; tends to plain least squares),
 # rebounds num_leaves 15 vs 31 (0.004%), game LightGBM min_child_samples / feature_fraction (two-value grids,
 # <= 0.0002 log loss, <= 0.002 points RMSE).
+
+# K6 protocol (2026-12-08): the validate stage keeps the K5 settings (configs/k5_choices.json, passed as `frozen`:
+# refit on the training seasons, not re-tuned) and tunes only the networks on 2022-23; their choices go to
+# configs/k6_choices.json. The test stage refits everything on train + validation and scores 2023-24..2025-26 and
+# the live season, so the networks and the K5 models are compared on the same rows. "nn+k5" = the average of the
+# network and the K5 method of final_methods (not tuned).

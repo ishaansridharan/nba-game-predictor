@@ -4,6 +4,8 @@
     python -m src.publish.kaggle_train test       # score the test seasons once with the committed choices
     python -m src.publish.kaggle_train validate --tag k5 --only game     # K5: game model only
     python -m src.publish.kaggle_train final --tag k5 --choices configs/k5_choices.json   # fit and save models
+    python -m src.publish.kaggle_train validate --tag k6 --frozen configs/k5_choices.json # K6: tune networks only
+    python -m src.publish.kaggle_train test --tag k6        # K6: networks and K5 models scored on the same rows
 
 Before pushing, checks that the code dataset last uploaded (data/kaggle_upload/code/provenance.json) matches the
 committed src/ and configs/, and passes that commit to the notebook, which refuses to run on any other version.
@@ -32,7 +34,7 @@ SLUG = "nba-predictor-k4-train"
 POLL_SECONDS, MAX_HOURS = 60, 8
 
 
-def uploaded_commit(stage: str, choices: str = "configs/k4_choices.json") -> str:
+def uploaded_commit(stage: str, choices: str = "configs/k4_choices.json", frozen: str | None = None) -> str:
     prov = json.load(open("data/kaggle_upload/code/provenance.json"))
     commit = prov["git_commit"]
     dirty = git("status", "--porcelain", "--", "src", "configs", "kaggle")
@@ -42,6 +44,8 @@ def uploaded_commit(stage: str, choices: str = "configs/k4_choices.json") -> str
                          f"--only code` and `upload --only code`.\n{dirty}\n{changed}")
     if stage in ("test", "final") and choices not in git("ls-tree", "-r", "--name-only", commit, "configs"):
         raise SystemExit(f"{choices} is not in the uploaded code: run the validate stage first")
+    if frozen and frozen not in git("ls-tree", "-r", "--name-only", commit, "configs"):
+        raise SystemExit(f"{frozen} is not in the uploaded code")
     return commit[:12]
 
 
@@ -124,15 +128,16 @@ def main():
     ap.add_argument("--tag", default="k4")
     ap.add_argument("--only", choices=["game", "player"])
     ap.add_argument("--choices", default=None, help="choices file (default configs/<tag>_choices.json)")
+    ap.add_argument("--frozen", default=None, help="validate: keep this choices file's non-network settings")
     ap.add_argument("--collect-only", action="store_true", help="only download the last run's output")
     a = ap.parse_args()
     choices = a.choices or f"configs/{a.tag}_choices.json"
     user = username()
     ref = f"{user}/{SLUG}"
     if not a.collect_only:
-        commit = uploaded_commit(a.stage, choices)
+        commit = uploaded_commit(a.stage, choices, a.frozen)
         prepare(user, {"STAGE": a.stage, "EXPECTED_COMMIT": commit, "TAG": a.tag, "ONLY": a.only,
-                       "CHOICES": choices})
+                       "CHOICES": choices, "FROZEN": a.frozen})
         print(kaggle("kernels", "push", "-p", FOLDER).stdout.strip().replace(user, "<kaggle-user>"))
         print(wait(ref).replace(user, "<kaggle-user>"))
     collect(user, ref, a.stage, a.tag)
