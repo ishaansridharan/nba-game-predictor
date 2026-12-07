@@ -1,0 +1,24 @@
+# Phase K5: predicting upcoming games (decided 2026-12-07; user: "continue with recommendations").
+
+days: 2                         # predict games starting today (US Eastern date) and the next days-1 days
+
+# Who is out. Source by date: Sportradar while the trial lasts, then the official nba.com report.
+injuries:
+  sportradar_until: "2027-01-03"     # trial end
+  out_statuses:
+    sportradar: [Out, Out For Season]
+    nbacom: [Out, Doubtful]
+  # not out, but flagged as uncertain next to the prediction
+  uncertain_statuses:
+    sportradar: [Day To Day]
+    nbacom: [Questionable]
+
+# Availability of the rest of the pool (players who played for the team earlier this season and not for another
+# team since: the same pool as the training features). Their latest listing in the team's last `recent_games`
+# games decides, the way the box score would have:
+#   not listed in any of them                       -> out (released, assigned, away from the team)
+#   latest listing played / coach's decision        -> active, unless the injury report says out
+#   latest listing out for one of keep_out_reasons  -> out (G League, suspension, personal, ...)
+#   latest listing out for injury, illness or rest  -> active, unless the injury report says out
+recent_games: 3
+keep_out_reasons: [g_league, not_with_team, suspension, personal, trade, inactive, health_protocols, other]

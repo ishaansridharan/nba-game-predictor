@@ -25,6 +25,10 @@ game:
             early_stopping: 200}
     grid: {num_leaves: [2, 4, 8, 16], min_child_samples: [20, 100], feature_fraction: [0.2, 0.5]}
   walk_forward: ["2016-17", "2022-23"]   # each season scored by models trained on every earlier season
+  # K5 drift fix (2026-12-07): win and margin use home - away differences (src/models/data.py game_matrix), so a
+  # league-wide change in a stat cannot push predictions towards the home side. Total keeps both teams' values:
+  # league-wide scoring changes are signal for totals.
+  feature_view: {home_win: diff, margin: diff, total: raw}
 
 player:
   statuses: [played, coach_decision]     # rows the model trains and predicts on; "out" players get no prediction
@@ -36,6 +40,11 @@ player:
     fixed: {learning_rate: 0.05, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 3000,
             early_stopping: 100, feature_fraction: 0.5, min_child_samples: 100}
     grid: {num_leaves: [15, 31, 127], objective: [regression, poisson]}   # first run chose 31, the smallest
+
+# Final models (K5, user accepted the K4 recommendation 2026-12-07): the method used for predictions per target.
+# The final stage saves both methods of every target; this says which one the predictions use.
+final_methods: {home_win: logistic, margin: ridge, total: ridge, min: lightgbm, pts: lightgbm, reb: lightgbm,
+                ast: lightgbm, fg3m: lightgbm}
 
 calibration_bins: 10
 seed: 0

@@ -1,7 +1,8 @@
-"""Phase K4: train and evaluate the game model and the player model.
+"""Train and evaluate the game model and the player model (phases K4-K5).
 
     python -m src.models.train validate --features data/processed --out data/k4/validate
     python -m src.models.train test --features data/processed --choices configs/k4_choices.json --out data/k4/test
+    python -m src.models.train final --features data/processed --choices configs/k5_choices.json --out data/k5/final
 
 On Kaggle, kaggle/train/train.ipynb calls run() with the mounted dataset folders.
 
@@ -11,6 +12,10 @@ Stages (settings in configs/models.yaml):
             k4_choices.json. Also a walk-forward check of the home-win models over earlier seasons.
   test      reads every season. Refits the chosen settings (and the baselines) on training + validation, then scores
             the test seasons (once) and the live season so far.
+  final     refits the chosen settings on every completed season (training + validation + test), scores the live
+            season so far and saves the fitted models with models_manifest.json (for predicting upcoming games).
+
+`only` = "game" or "player" runs one model. Game-model inputs per target: configs/models.yaml game.feature_view.
 
 Game model targets: home_win (probability), margin and total (points). Player model targets: min, pts, reb, ast, fg3m
 for players available for the game (played or coach's decision; coach's decision counts as 0).
@@ -29,8 +34,8 @@ import pandas as pd
 
 from src.models import learners as L
 from src.models import metrics
-from src.models.data import (feature_columns, load_config, matrix, player_rows, read_features, season_range, splits,
-                             stage_seasons)
+from src.models.data import (feature_columns, game_matrix, load_config, matrix, player_rows, read_features,
+                             season_range, splits, stage_seasons)
 
 LINEAR = {"binary": "logistic", "regression": "ridge"}
 
@@ -95,23 +100,38 @@ def versions() -> dict:
 
 
 class Out:
-    def __init__(self, folder: str):
+    def __init__(self, folder: str, tag: str = "k4"):
         self.folder, self.lines, self.rows, self.tuning, self.cal, self.preds = folder, [], [], [], [], []
+        self.tag, self.models = tag, {}
         os.makedirs(folder, exist_ok=True)
 
     def md(self, *lines: str):
         self.lines.extend(lines)
 
     def save(self, stage: str):
-        f = self.folder
-        open(os.path.join(f, f"k4_{stage}.md"), "w").write("\n".join(self.lines) + "\n")
-        pd.DataFrame(self.rows).to_csv(os.path.join(f, f"k4_{stage}_metrics.csv"), index=False)
+        f, t = self.folder, self.tag
+        open(os.path.join(f, f"{t}_{stage}.md"), "w").write("\n".join(self.lines) + "\n")
+        pd.DataFrame(self.rows).to_csv(os.path.join(f, f"{t}_{stage}_metrics.csv"), index=False)
         if self.tuning:
-            pd.concat(self.tuning).to_csv(os.path.join(f, f"k4_{stage}_tuning.csv"), index=False)
+            pd.concat(self.tuning).to_csv(os.path.join(f, f"{t}_{stage}_tuning.csv"), index=False)
         if self.cal:
-            pd.concat(self.cal).to_csv(os.path.join(f, f"k4_{stage}_calibration.csv"), index=False)
+            pd.concat(self.cal).to_csv(os.path.join(f, f"{t}_{stage}_calibration.csv"), index=False)
         for name, df in self.preds:
-            df.to_parquet(os.path.join(f, f"k4_{stage}_{name}_predictions.parquet"), index=False)
+            df.to_parquet(os.path.join(f, f"{t}_{stage}_{name}_predictions.parquet"), index=False)
+
+    def save_model(self, model_kind: str, target: str, method: str, model, info: dict):
+        """Final stage: write one fitted model under models/ and remember it for models_manifest.json."""
+        import joblib
+        folder = os.path.join(self.folder, "models")
+        os.makedirs(folder, exist_ok=True)
+        if method == "lightgbm":
+            name = f"{model_kind}_{target}_lightgbm.txt"
+            model.save_model(os.path.join(folder, name))
+        else:
+            name = f"{model_kind}_{target}_{method}.joblib"
+            joblib.dump(model, os.path.join(folder, name))
+        entry = self.models.setdefault(f"{model_kind}/{target}", {**info, "files": {}})
+        entry["files"][method] = name
 
 
 def edge_warnings(values: dict[str, list], chosen: dict) -> list[str]:
@@ -134,34 +154,43 @@ def metric_table(rows: list[dict], model: str, target: str, split: str) -> pd.Da
 # ------------------------------------------------------------------------------------------------ stages
 def run(stage: str, features_dir: str, out_dir: str, config_path: str = "configs/models.yaml",
         choices_path: str | None = None, manifest_path: str | None = None, player_frac: float | None = None,
-        cfg: dict | None = None) -> dict:
+        cfg: dict | None = None, only: str | None = None, tag: str = "k4") -> dict:
     t0 = time.time()
     cfg = cfg or load_config(config_path)
     sp = splits(cfg)
     seasons = stage_seasons(cfg, stage)
     man = pd.read_csv(manifest_path or os.path.join(features_dir, "features_manifest.csv"))
-    out = Out(out_dir)
-    out.md(f"# K4 {stage} stage", "",
+    out = Out(out_dir, tag)
+    out.md(f"# {tag.upper()} {stage} stage" + (f" ({only} model only)" if only else ""), "",
            f"Run {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. Versions: {json.dumps(versions())}.", "",
            "Seasons read: " + ", ".join(seasons) + ".", "",
            "| split | seasons |", "|---|---|",
            *[f"| {k} | {', '.join(v)} |" for k, v in sp.items()], "")
     if player_frac:
         out.md(f"**Player rows sampled: {player_frac:.0%} (smoke run, not a real result).**", "")
-    choices = json.load(open(choices_path)) if stage == "test" else None
-    if stage == "test" and choices["split"] != sp:
+    choices = json.load(open(choices_path)) if stage != "validate" else None
+    if choices is not None and choices["split"] != sp:
         raise SystemExit(f"choices were made for another split: {choices['split']} vs {sp}")
 
     result = {"split": sp, "game": {}, "player": {}}
-    game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
-    player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result, player_frac)
+    if only in (None, "game"):
+        game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
+    if only in (None, "player"):
+        player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result, player_frac)
 
     out.md(f"Total run time: {(time.time() - t0) / 60:.1f} min.")
     out.save(stage)
     if stage == "validate":
         result["made_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         result["player_frac"] = player_frac
-        json.dump(result, open(os.path.join(out_dir, "k4_choices.json"), "w"), indent=2)
+        result["only"] = only
+        json.dump(result, open(os.path.join(out_dir, f"{tag}_choices.json"), "w"), indent=2)
+    if stage == "final":
+        fit_seasons = sp["train"] + sp["validation"] + sp["test"]
+        json.dump({"made_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fit_seasons": fit_seasons,
+                   "versions": versions(), "player_frac": player_frac, "primary": cfg["final_methods"],
+                   "models": out.models},
+                  open(os.path.join(out_dir, "models", "models_manifest.json"), "w"), indent=2)
     log(f"{stage} done in {(time.time() - t0) / 60:.1f} min -> {out_dir}")
     return result
 
@@ -170,6 +199,10 @@ def _fit_and_eval_sets(stage, cfg, sp, df):
     """(fit rows, {split name: rows to score}) for the stage."""
     if stage == "validate":
         return df[df.season.isin(sp["train"])], {"validation": df[df.season.isin(sp["validation"])]}
+    if stage == "final":
+        live = df[df.season.isin(sp["live"])]
+        return (df[df.season.isin(sp["train"] + sp["validation"] + sp["test"])],
+                {"live": live} if len(live) else {})
     fit_seasons = sp["train"] + (sp["validation"] if cfg["refit_on_validation"] else [])
     evals = {"test": df[df.season.isin(sp["test"])]}
     evals.update({s: df[df.season == s] for s in sp["test"]})
@@ -182,13 +215,17 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
     cols = feature_columns(man, "game")
     g = read_features(os.path.join(features_dir, "game_features.parquet"), seasons)
     fit, evals = _fit_and_eval_sets(stage, cfg, sp, g)
-    Xfit = matrix(fit, cols)
-    Xev = {k: matrix(v, cols) for k, v in evals.items()}
-    out.md("## Game model", "", f"{len(cols)} features. Fit rows: {len(fit):,} games ({fit.season.min()} to "
-           f"{fit.season.max()}). " + ", ".join(f"{k}: {len(v):,}" for k, v in evals.items()) + ".", "")
+    views = gc.get("feature_view", {})
+    out.md("## Game model", "", f"{len(cols)} built features; inputs per target: "
+           + ", ".join(f"{t} {views.get(t, 'raw')}" for t in gc["classification"] + gc["regression"])
+           + f". Fit rows: {len(fit):,} games ({fit.season.min()} to {fit.season.max()}). "
+           + ", ".join(f"{k}: {len(v):,}" for k, v in evals.items()) + ".", "")
     pred_frames = {k: v[["game_id", "season"]].copy() for k, v in evals.items() if k in ("validation", "test", "live")}
     for target in gc["classification"] + gc["regression"]:
         task = "binary" if target in gc["classification"] else "regression"
+        view = views.get(target, "raw")
+        names, Xfit = game_matrix(fit, cols, view)
+        Xev = {k: game_matrix(v, cols, view)[1] for k, v in evals.items()}
         y = fit[target].to_numpy(float)
         log(f"game {target}: baselines")
         methods = {n: f for n, f in game_baselines(task, target, fit).items()}
@@ -201,7 +238,8 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
             best_v, lt = L.tune_linear(task, values, Xfit, y, Xev[first], yv)
             log(f"game {target}: tuning lightgbm ({len(L.grid(gc['lightgbm']))} combinations)")
             best_l, gt, booster = L.tune_lgbm(task, gc["lightgbm"], Xfit, y, Xev[first], yv, seed, threads)
-            result["game"][target] = {lin_name: best_v, "lightgbm": {**best_l, "n_train": len(fit)}}
+            result["game"][target] = {lin_name: best_v, "lightgbm": {**best_l, "n_train": len(fit)},
+                                      "feature_view": view}
             edges = edge_warnings({lin_name: values, **gc["lightgbm"]["grid"]}, {lin_name: best_v, **best_l["combo"]})
             result["game"][target]["edge_warnings"] = edges
             out.tuning += [lt.assign(model="game", target=target, method=lin_name),
@@ -213,8 +251,17 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
             log(f"game {target}: refit {lin_name}={best_v}, lightgbm {ch['lightgbm']['combo']} x {rounds} rounds")
             booster = L.fit_lgbm(L.lgbm_params(task, gc["lightgbm"], ch["lightgbm"]["combo"], seed, threads),
                                  Xfit, y, rounds)
-            result["game"][target] = {lin_name: best_v, "lightgbm": {**ch["lightgbm"], "refit_rounds": rounds}}
+            if ch.get("feature_view", "raw") != view:
+                raise SystemExit(f"{target}: choices were tuned on {ch.get('feature_view', 'raw')} inputs, config "
+                                 f"says {view}")
+            result["game"][target] = {lin_name: best_v, "lightgbm": {**ch["lightgbm"], "refit_rounds": rounds},
+                                      "feature_view": view}
         lin = L.fit_linear(task, best_v, Xfit, y)
+        if stage == "final":
+            info = {"model": "game", "target": target, "task": task, "feature_view": view, "features": cols,
+                    "inputs": names, "n_fit": len(fit), "settings": result["game"][target]}
+            out.save_model("game", target, lin_name, lin, info)
+            out.save_model("game", target, "lightgbm", booster, info)
         for split, d in evals.items():
             preds = {n: f(d) for n, f in methods.items()}
             preds[lin_name] = L.predict(lin, Xev[split])
@@ -227,7 +274,7 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
                                                                                   method=n))
                 if split in pred_frames:
                     pred_frames[split][f"{target}__{n}"] = np.asarray(p, "float32")
-        main = "validation" if stage == "validate" else "test"
+        main = {"validate": "validation", "test": "test", "final": "live"}[stage]
         out.md(f"### {target} ({'probability' if task == 'binary' else 'points'})", "",
                f"{lin_name}: {'C' if task == 'binary' else 'alpha'} = {best_v} "
                f"(converged: {lin.converged_}); "
@@ -236,7 +283,7 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
             out.md(f"- **Edge of the tuning range:** {w}.")
         for split in evals:
             out.md(f"**{split}**", "", md_table(metric_table(out.rows, "game", target, split)), "")
-        if task == "binary":
+        if task == "binary" and any(c.target.iat[0] == target and c.split.iat[0] == main for c in out.cal):
             cal = pd.concat([c for c in out.cal if c.target.iat[0] == target and c.split.iat[0] == main])
             tab = pd.DataFrame({"bin": sorted(cal.bin.unique())})
             for meth in ("elo", lin_name, "lightgbm"):
@@ -247,14 +294,14 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result)
             out.md(f"Calibration on {main} (games, mean predicted and observed home-win rate, by predicted-probability "
                    "bin):", "", md_table(tab, 3), "")
         out.md(f"Top LightGBM features by gain ({target}):", "",
-               md_table(L.importance(booster, cols, 15), 3), "")
+               md_table(L.importance(booster, names, 15), 3), "")
         if stage == "validate" and target == "home_win":
-            walk_forward(cfg, g, cols, result["game"][target], out)
+            walk_forward(cfg, g, cols, view, result["game"][target], out)
     for split, df in pred_frames.items():
         out.preds.append((f"game_{split}", df))
 
 
-def walk_forward(cfg, g, cols, chosen, out):
+def walk_forward(cfg, g, cols, view, chosen, out):
     """Home-win models with the chosen settings, each season scored by a fit on every earlier season."""
     gc, bins = cfg["game"], cfg["calibration_bins"]
     rows = []
@@ -263,17 +310,18 @@ def walk_forward(cfg, g, cols, chosen, out):
         log(f"walk-forward {s}: fit {len(fit)} games")
         y = fit.home_win.to_numpy(float)
         preds = {n: f(ev) for n, f in game_baselines("binary", "home_win", fit).items()}
-        preds["logistic"] = L.predict(L.fit_linear("binary", chosen["logistic"], matrix(fit, cols), y),
-                                      matrix(ev, cols))
+        Xf, Xe = game_matrix(fit, cols, view)[1], game_matrix(ev, cols, view)[1]
+        preds["logistic"] = L.predict(L.fit_linear("binary", chosen["logistic"], Xf, y), Xe)
         lg = chosen["lightgbm"]
         rounds = L.refit_rounds(lg["rounds"], lg["n_train"], len(fit))
         b = L.fit_lgbm(L.lgbm_params("binary", gc["lightgbm"], lg["combo"], cfg["seed"], cfg["threads"]),
-                       matrix(fit, cols), y, rounds)
-        preds["lightgbm"] = L.predict(b, matrix(ev, cols))
+                       Xf, y, rounds)
+        preds["lightgbm"] = L.predict(b, Xe)
         for n, p in preds.items():
             m = metrics.binary(ev.home_win, p, bins)
             rows.append({"season": s, "fit_seasons": f"{fit.season.min()}..{fit.season.max()}", "method": n,
-                         "n": m["n"], "log_loss": m["log_loss"], "brier": m["brier"], "accuracy": m["accuracy"]})
+                         "n": m["n"], "log_loss": m["log_loss"], "brier": m["brier"], "accuracy": m["accuracy"],
+                         "mean_pred": float(np.mean(p)), "observed": float(ev.home_win.mean())})
     wf = pd.DataFrame(rows)
     out.tuning.append(wf.assign(model="game", target="home_win", method_kind="walk_forward"))
     piv = wf.pivot(index="season", columns="method", values="log_loss")
@@ -281,7 +329,9 @@ def walk_forward(cfg, g, cols, chosen, out):
            "the validation season's row is optimistic for the tuned models):**", "",
            md_table(piv.reset_index()), "",
            "Accuracy:", "", md_table(wf.pivot(index="season", columns="method", values="accuracy").reset_index()),
-           "")
+           "", "Mean predicted home-win probability (observed = actual home-win rate):", "",
+           md_table(wf.pivot(index="season", columns="method", values="mean_pred")
+                    .join(wf.groupby("season")["observed"].first()).reset_index(), 3), "")
 
 
 def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result, frac):
@@ -337,6 +387,12 @@ def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, resul
                                  Xfit, y, rounds)
             result["player"][target] = {"ridge": best_v, "lightgbm": {**ch["lightgbm"], "refit_rounds": rounds}}
         lin = L.fit_linear("regression", best_v, Xfit, y)
+        if stage == "final":
+            info = {"model": "player", "target": target, "task": "regression", "feature_view": "raw",
+                    "features": cols, "inputs": cols, "statuses": pc["statuses"], "n_fit": n_fit,
+                    "settings": result["player"][target]}
+            out.save_model("player", target, "ridge", lin, info)
+            out.save_model("player", target, "lightgbm", booster, info)
         for split, d in keep_eval.items():
             preds = {n: f(d) for n, f in methods.items()}
             preds["ridge"] = L.predict(lin, Xev[split])
@@ -358,15 +414,17 @@ def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, resul
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["validate", "test"])
+    ap.add_argument("stage", choices=["validate", "test", "final"])
     ap.add_argument("--features", default="data/processed")
     ap.add_argument("--manifest", default="configs/features_manifest.csv")
     ap.add_argument("--config", default="configs/models.yaml")
     ap.add_argument("--choices", default="configs/k4_choices.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--player-frac", type=float, default=None, help="sample player rows (smoke runs only)")
+    ap.add_argument("--only", choices=["game", "player"])
+    ap.add_argument("--tag", default="k4", help="prefix of the output files")
     a = ap.parse_args()
-    run(a.stage, a.features, a.out, a.config, a.choices, a.manifest, a.player_frac)
+    run(a.stage, a.features, a.out, a.config, a.choices, a.manifest, a.player_frac, only=a.only, tag=a.tag)
 
 
 if __name__ == "__main__":

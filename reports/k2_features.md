@@ -6,8 +6,8 @@ Built by `python -m src.features.build` (settings: `configs/features.yaml`). One
 
 | table | rows | columns | features | targets |
 |---|---|---|---|---|
-| game_features | 15983 | 1268 | 1258 | home_win, home_pts, away_pts, margin, total |
-| player_features | 411803 | 570 | 557 | min, pts, reb, ast, fg3m (labels: status, absence_reason) |
+| game_features | 15994 | 1268 | 1258 | home_win, home_pts, away_pts, margin, total |
+| player_features | 412084 | 570 | 557 | min, pts, reb, ast, fg3m (labels: status, absence_reason) |
 
 ## 2. Features per group
 
@@ -50,18 +50,18 @@ Groups not shown have no missing values. Why values are missing:
 
 | model | column | group | null_rate |
 |---|---|---|---|
-| player | pct_ast_3pm_last | player_last_season | 0.3108 |
-| player | pct_uast_3pm_last | player_last_season | 0.3108 |
-| player | fg3_pct_last | player_last_season | 0.2583 |
-| player | ft_pct_last | player_last_season | 0.2285 |
+| player | pct_ast_3pm_last | player_last_season | 0.3107 |
+| player | pct_uast_3pm_last | player_last_season | 0.3107 |
+| player | fg3_pct_last | player_last_season | 0.2582 |
+| player | ft_pct_last | player_last_season | 0.2284 |
 | player | ast_to_last | player_last_season | 0.2257 |
-| player | def_rim_fg_pct_last | player_last_season | 0.2237 |
+| player | def_rim_fg_pct_last | player_last_season | 0.2236 |
 | player | pct_ast_2pm_last | player_last_season | 0.2234 |
 | player | pct_uast_2pm_last | player_last_season | 0.2234 |
-| player | contested_fg_pct_last | player_last_season | 0.2226 |
-| player | pct_uast_fgm_last | player_last_season | 0.2221 |
-| player | pct_ast_fgm_last | player_last_season | 0.2221 |
-| player | pct_pts_3pt_last | player_last_season | 0.2216 |
-| player | pct_pts_off_tov_last | player_last_season | 0.2216 |
-| player | pct_pts_ft_last | player_last_season | 0.2216 |
-| player | pct_pts_2pt_last | player_last_season | 0.2216 |
+| player | contested_fg_pct_last | player_last_season | 0.2225 |
+| player | pct_uast_fgm_last | player_last_season | 0.222 |
+| player | pct_ast_fgm_last | player_last_season | 0.222 |
+| player | pct_pts_3pt_last | player_last_season | 0.2215 |
+| player | pct_pts_off_tov_last | player_last_season | 0.2215 |
+| player | pct_pts_ft_last | player_last_season | 0.2215 |
+| player | pct_pts_2pt_last | player_last_season | 0.2215 |

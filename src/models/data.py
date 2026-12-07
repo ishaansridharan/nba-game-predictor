@@ -38,7 +38,7 @@ def stage_seasons(cfg: dict, stage: str) -> list[str]:
     s = splits(cfg)
     if stage == "validate":
         return s["train"] + s["validation"]
-    if stage == "test":
+    if stage in ("test", "final"):
         return s["train"] + s["validation"] + s["test"] + s["live"]
     raise ValueError(f"unknown stage {stage!r}")
 
@@ -75,3 +75,27 @@ def player_rows(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
 
 def matrix(df: pd.DataFrame, cols: list[str]) -> np.ndarray:
     return df[cols].astype("float32").to_numpy()
+
+
+def home_away_pairs(cols: list[str]) -> list[tuple[str, str]]:
+    have = set(cols)
+    return [(c, "away_" + c[5:]) for c in cols if c.startswith("home_") and "away_" + c[5:] in have]
+
+
+def game_matrix(df: pd.DataFrame, cols: list[str], view: str) -> tuple[list[str], np.ndarray]:
+    """Game-model inputs.
+
+    raw   every feature as built (home_x and away_x separately).
+    diff  home_x - away_x for every home/away pair (named diff_x), plus the features that have no pair (Elo
+          probability and home advantage, day of season, NBA Cup, bubble). A change in a stat's league-wide level
+          cancels out, so it cannot move predictions towards either side (K5 drift fix).
+    """
+    if view == "raw":
+        return list(cols), matrix(df, cols)
+    if view != "diff":
+        raise ValueError(f"unknown feature view {view!r}")
+    pairs = home_away_pairs(cols)
+    paired = {c for p in pairs for c in p}
+    single = [c for c in cols if c not in paired]
+    X = np.hstack([matrix(df, [h for h, _ in pairs]) - matrix(df, [a for _, a in pairs]), matrix(df, single)])
+    return [f"diff_{h[5:]}" for h, _ in pairs] + single, X

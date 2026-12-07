@@ -8,3 +8,4 @@ pyyaml==6.0.4
 requests==2.34.2        # used directly (ESPN spot check, Kaggle downloads); also an nba_api dependency
 kaggle==2.2.5           # Kaggle CLI, for uploading datasets and pushing notebooks (phases K3-K4)
 six==1.17.0             # missing dependency of kaggle 2.2.5
+pdfplumber==0.11.11     # parses the official nba.com injury report PDF (phase K5)

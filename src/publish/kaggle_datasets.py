@@ -147,6 +147,38 @@ def upload(user: str, message: str, only: list[str]) -> None:
         print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "(no output)")
 
 
+def publish_folder(user: str, slug: str, title: str, subtitle: str, folder: str, message: str,
+                   extra: dict | None = None) -> None:
+    """Upload any folder as a private dataset (create, or new version): writes provenance.json (git commit, files'
+    sizes and sha256, plus `extra`) and dataset-metadata.json first. Used for the models and upcoming-game rows."""
+    prov = provenance(folder)
+    prov.update(extra or {})
+    json.dump(prov, open(os.path.join(folder, "provenance.json"), "w"), indent=2)
+    desc = f"{subtitle}.\n\nBuilt by git commit {prov['git_commit'][:12]} of the nba-game-predictor project."
+    json.dump({"title": title, "subtitle": subtitle, "id": f"{user}/{slug}", "licenses": [{"name": "other"}],
+               "description": desc}, open(os.path.join(folder, "dataset-metadata.json"), "w"), indent=2)
+    ref = f"{user}/{slug}"
+    common = ["-p", folder, "--keep-tabular", "--dir-mode", "zip"]
+    if exists(ref):
+        r = kaggle("datasets", "version", *common, "-m", message)
+    else:
+        r = kaggle("datasets", "create", *common)
+    print(f"{slug}: " + (r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "(no output)").replace(user,
+                                                                                                         "<kaggle-user>"))
+
+
+def wait_ready(user: str, slug: str, timeout_s: int = 900) -> None:
+    """Block until Kaggle has processed the latest version of the dataset."""
+    import time
+    start = time.time()
+    while time.time() - start < timeout_s:
+        st = kaggle("datasets", "status", f"{user}/{slug}", check=False).stdout.strip()
+        if st == "ready":
+            return
+        time.sleep(15)
+    raise SystemExit(f"{slug} not ready after {timeout_s} s")
+
+
 def check(user: str) -> None:
     for kind, meta in DATASETS.items():
         ref = f"{user}/{meta['slug']}"

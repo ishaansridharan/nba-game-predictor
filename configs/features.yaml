@@ -15,7 +15,11 @@ blend_k: 10
 # Elo (step 3.3), approved 2026-12-06: K 20, home advantage, 75 % carried into the next season.
 elo:
   k: 20
-  home_advantage: 100           # Elo points added to the home team
+  home_advantage: 100           # Elo points added to the home team (fixed mode; prior for the rolling mode)
+  # K5 drift fix (2026-12-07, user: "continue with recommendations"): the home advantage follows the league's
+  # recent home-win rate instead of staying at 100 (see src/features/elo.py)
+  home_advantage_mode: rolling
+  home_advantage_window: 1230   # previous non-bubble games (one season)
   bubble_home_advantage: 0      # 2019-20 bubble games had no home crowd
   carryover: 0.75               # new season: 0.75 * rating + 0.25 * mean
   mean: 1505

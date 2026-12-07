@@ -154,3 +154,16 @@ def test_edge_warnings_flag_choices_at_the_end_of_the_range():
                             {"C": 0.001, "objective": "poisson", "leaves": 31})
     assert w == ["C = 0.001 is at the low end of [0.001, 0.01, 0.1]"]
     assert train.edge_warnings({"C": [0.001, 0.01, 0.1]}, {"C": 0.01}) == []
+
+
+def test_diff_view_cancels_league_wide_shifts():
+    from src.models.data import game_matrix
+    df = pd.DataFrame({"home_pts_l5": [100.0, 110.0], "away_pts_l5": [95.0, 112.0], "home_b2b": [True, False],
+                       "away_b2b": [False, False], "elo_prob_home": [0.6, 0.4], "home_only": [1.0, 2.0]})
+    cols = list(df.columns)
+    names, X = game_matrix(df, cols, "diff")
+    assert names == ["diff_pts_l5", "diff_b2b", "elo_prob_home", "home_only"]
+    np.testing.assert_allclose(X[:, 0], [5.0, -2.0])
+    shifted = df.assign(home_pts_l5=df.home_pts_l5 + 7, away_pts_l5=df.away_pts_l5 + 7)
+    np.testing.assert_allclose(game_matrix(shifted, cols, "diff")[1], X)      # league-wide +7: same inputs
+    assert game_matrix(df, cols, "raw")[0] == cols

@@ -144,3 +144,19 @@ def test_out_players_rules():
     # g4: 11 not in the box score -> out (inactive); 10 played
     assert got == {("g3", 11), ("g4", 11)}
     assert outs.min_ewm.iloc[0] == pytest.approx(20.0)
+
+
+def test_rolling_home_advantage_follows_the_league_and_ignores_same_day_results():
+    from src.features.elo import fit_home_advantage
+    d = np.random.default_rng(0).normal(0, 100, 2000)
+    won = np.random.default_rng(1).uniform(size=2000) < win_prob(d + 60)
+    assert fit_home_advantage(d, won) == pytest.approx(60, abs=12)
+    cfg = {**ELO, "home_advantage_mode": "rolling", "home_advantage_window": 4}
+    days = pd.to_datetime(["2013-11-01 19:00", "2013-11-01 22:00", "2013-11-02 19:00", "2013-11-03 19:00", "2013-11-04 19:00"])
+    g = pd.DataFrame(dict(game_id=list("abcde"), season="2013-14", game_datetime_et=days,
+                          home_team_id=[1, 3, 2, 4, 1], away_team_id=[2, 4, 1, 3, 3],
+                          home_pts=[90, 90, 90, 90, np.nan], away_pts=[100, 100, 100, 100, np.nan], bubble=False))
+    e = elo_ratings(g, cfg).set_index("game_id")
+    assert e.loc["a", "elo_home_adv"] == e.loc["b", "elo_home_adv"] == 100      # same day: nothing known yet
+    assert e.loc["c", "elo_home_adv"] < 100                                      # home teams lost on 11-01
+    assert e.loc["e", "elo_home_adv"] < e.loc["d", "elo_home_adv"] < e.loc["c", "elo_home_adv"]

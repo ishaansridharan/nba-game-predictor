@@ -1,0 +1,17 @@
+{
+  "id": "<kaggle-user>/nba-predictor-predict",
+  "title": "nba-predictor-predict",
+  "code_file": "predict.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "<kaggle-user>/nba-predictor-models",
+    "<kaggle-user>/nba-predictor-upcoming",
+    "<kaggle-user>/nba-predictor-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
