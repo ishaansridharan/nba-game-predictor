@@ -1,0 +1,16 @@
+{
+  "id": "<kaggle-user>/nba-predictor-k4-train",
+  "title": "nba-predictor-k4-train",
+  "code_file": "train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "<kaggle-user>/nba-predictor-features",
+    "<kaggle-user>/nba-predictor-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

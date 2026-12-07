@@ -1,0 +1,41 @@
+# Phase K4 model settings (decided 2026-12-06: the user accepted the K3 recommendations).
+#
+# Split by season. Tuning sees only training + validation; the test seasons are scored once, by the "test" stage,
+# with the settings the "validate" stage chose (configs/k4_choices.json, committed before the test run).
+split:
+  train: ["2013-14", "2021-22"]        # inclusive range
+  validation: ["2022-23", "2022-23"]
+  test: ["2023-24", "2025-26"]          # touched once
+  live: ["2026-27", "2026-27"]          # games played so far; the K5 live evaluation continues it
+
+# Final models for the test stage are refit on train + validation. LightGBM keeps the number of rounds that early
+# stopping chose on the validation season, scaled by (train + validation rows) / (train rows).
+refit_on_validation: true
+
+game:
+  classification: [home_win]
+  regression: [margin, total]
+  # baselines: home_rate (training home-win rate) and elo (logistic / linear regression on logit(elo_prob_home));
+  # total also gets season_pts (home_pts_std + away_pts_std) and every regression target a constant (training mean)
+  logistic_C: [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+  ridge_alpha: [10, 100, 1000, 3000, 10000, 30000, 100000]
+  lightgbm:
+    fixed: {learning_rate: 0.02, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 5000,
+            early_stopping: 200}
+    grid: {num_leaves: [4, 8, 16], min_child_samples: [20, 100], feature_fraction: [0.2, 0.5]}
+  walk_forward: ["2016-17", "2022-23"]   # each season scored by models trained on every earlier season
+
+player:
+  statuses: [played, coach_decision]     # rows the model trains and predicts on; "out" players get no prediction
+  targets: [min, pts, reb, ast, fg3m]
+  # coach's decision = available but did not play: minutes are 0 and so are pts/reb/ast/fg3m
+  # baselines: constant (training mean) and ewm8 (the player's own <stat>_ewm8, training mean where missing)
+  ridge_alpha: [1, 10, 100, 1000, 10000]
+  lightgbm:
+    fixed: {learning_rate: 0.05, bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 10.0, max_rounds: 3000,
+            early_stopping: 100, feature_fraction: 0.5, min_child_samples: 100}
+    grid: {num_leaves: [31, 127], objective: [regression, poisson]}
+
+calibration_bins: 10
+seed: 0
+threads: 4                                # Kaggle notebook CPUs (probe 2026-12-06)

@@ -3,11 +3,13 @@
     python -m src.publish.kaggle_datasets stage            # build the upload folders under data/kaggle_upload/
     python -m src.publish.kaggle_datasets upload -m "..."  # create each dataset, or add a new version
     python -m src.publish.kaggle_datasets check            # list the files Kaggle holds and compare sizes
+    add --only code (or --only features) to stage / upload one dataset: code changes don't re-send the 818 MB
 
 Datasets (private, owner = the account of the token):
   <user>/nba-predictor-features  game_features.parquet, player_features.parquet, features_manifest.csv,
                                  features.yaml, provenance.json
-  <user>/nba-predictor-code      src/ (as committed), the configs it reads, requirements.txt, provenance.json
+  <user>/nba-predictor-code      src/, configs/, kaggle/ and the requirements files as committed (git archive),
+                                 provenance.json
 
 provenance.json records the git commit (staging refuses uncommitted changes to src/ or configs/), the pinned
 Kaggle source dataset and version, the build time, and each file's size and sha256.
@@ -32,8 +34,7 @@ ROOT = "data/kaggle_upload"
 KAGGLE = os.path.join(os.path.dirname(sys.executable), "kaggle")
 FEATURE_FILES = ["data/processed/game_features.parquet", "data/processed/player_features.parquet",
                  "configs/features_manifest.csv", "configs/features.yaml"]
-CODE_CONFIGS = ["configs/features.yaml", "configs/venue_cities.csv", "configs/features_manifest.csv",
-                "configs/seasons.yaml", "configs/kaggle_source.yaml", "requirements.txt"]
+CODE_PATHS = ["src", "configs", "kaggle", "requirements.txt", "requirements-kaggle.txt"]
 DATASETS = {
     "features": dict(slug="nba-predictor-features", title="NBA predictor features",
                      subtitle="Pre-game features for NBA game and player models, 2013-14 to 2026-27"),
@@ -93,13 +94,14 @@ def provenance(folder: str) -> dict:
             "source_dataset": src["ref"], "source_version": src["version"], "files": files}
 
 
-def stage(user: str) -> None:
-    dirty = git("status", "--porcelain", "--", "src", "configs", "requirements.txt")
+def stage(user: str, only: list[str]) -> None:
+    dirty = git("status", "--porcelain", "--", *CODE_PATHS)
     if dirty:
         raise SystemExit(f"commit these first, so provenance.json names the code that built the upload:\n{dirty}")
-    shutil.rmtree(ROOT, ignore_errors=True)
-    for kind, meta in DATASETS.items():
+    for kind in only:
+        meta = DATASETS[kind]
         folder = os.path.join(ROOT, kind)
+        shutil.rmtree(folder, ignore_errors=True)
         os.makedirs(folder)
         if kind == "features":
             for f in FEATURE_FILES:
@@ -109,11 +111,8 @@ def stage(user: str) -> None:
                 except OSError:
                     shutil.copy2(f, dst)
         else:
-            # src/ exactly as committed (git archive), plus the configs it reads
-            subprocess.run(f"git archive HEAD src | tar -x -C {folder}", shell=True, check=True)
-            for f in CODE_CONFIGS:
-                os.makedirs(os.path.join(folder, os.path.dirname(f)), exist_ok=True)
-                shutil.copy2(f, os.path.join(folder, f))
+            # exactly as committed
+            subprocess.run(f"git archive HEAD {' '.join(CODE_PATHS)} | tar -x -C {folder}", shell=True, check=True)
         prov = provenance(folder)
         json.dump(prov, open(os.path.join(folder, "provenance.json"), "w"), indent=2)
         desc = (f"{meta['subtitle']}.\n\nBuilt from git commit {prov['git_commit'][:12]} of the nba-game-predictor "
@@ -131,8 +130,9 @@ def exists(ref: str) -> bool:
     return r.returncode == 0 and "404" not in (r.stdout + r.stderr) and "not found" not in (r.stdout + r.stderr).lower()
 
 
-def upload(user: str, message: str) -> None:
-    for kind, meta in DATASETS.items():
+def upload(user: str, message: str, only: list[str]) -> None:
+    for kind in only:
+        meta = DATASETS[kind]
         folder = os.path.join(ROOT, kind)
         if not os.path.exists(os.path.join(folder, "provenance.json")):
             raise SystemExit(f"{folder} is not staged; run `stage` first")
@@ -158,9 +158,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["stage", "upload", "check"])
     ap.add_argument("-m", "--message", default="update")
+    ap.add_argument("--only", choices=list(DATASETS), help="stage / upload just this dataset")
     a = ap.parse_args()
     user = username()
-    {"stage": lambda: stage(user), "upload": lambda: upload(user, a.message), "check": lambda: check(user)}[a.step]()
+    only = [a.only] if a.only else list(DATASETS)
+    {"stage": lambda: stage(user, only), "upload": lambda: upload(user, a.message, only),
+     "check": lambda: check(user)}[a.step]()
 
 
 if __name__ == "__main__":

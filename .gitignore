@@ -3,6 +3,7 @@
 
 # environment and caches
 .venv/
+.venv-kaggle/
 __pycache__/
 .pytest_cache/
 
