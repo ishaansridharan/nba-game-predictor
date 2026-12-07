@@ -31,9 +31,12 @@ game:
   feature_view: {home_win: diff, margin: diff, total: raw}
   # K6 (2026-12-08, user: "start k6 ... so it can be compared versus the k5 models"): one network per target, same
   # inputs as above (src/models/nn.py). ~10,700 training games, so small networks with strong regularisation.
+  # Local check on 2022-23 before the Kaggle run (2026-12-08): at lr 0.001 the best epoch was 1-10 and differed
+  # between seeds (unreliable for the refit); at 0.0001 it is ~25 for every seed with the same loss. One hidden layer
+  # and dropout 0.5 did best (home win 0.629, margin RMSE 12.64), so the grid is centred there.
   nn:
-    fixed: {lr: 0.001, batch_size: 128, max_epochs: 200, patience: 20, tune_seeds: 3, refit_seeds: 5}
-    grid: {width: [64, 256], depth: [1, 2], dropout: [0.2, 0.5], weight_decay: [0.001, 0.1]}
+    fixed: {lr: 0.0001, batch_size: 128, max_epochs: 300, patience: 30, tune_seeds: 3, refit_seeds: 5}
+    grid: {width: [32, 64, 128], depth: [1, 2], dropout: [0.3, 0.5], weight_decay: [0.01, 1.0]}
 
 player:
   statuses: [played, coach_decision]     # rows the model trains and predicts on; "out" players get no prediction
@@ -46,9 +49,10 @@ player:
             early_stopping: 100, feature_fraction: 0.5, min_child_samples: 100}
     grid: {num_leaves: [15, 31, 127], objective: [regression, poisson]}   # first run chose 31, the smallest
   # K6: one network for all five stats (shared hidden layers, one output each); ~266,000 training rows, one epoch
-  # ~5-15 s on Kaggle's 4 CPUs (probe 2026-12-08), hence one seed while tuning.
+  # ~5-15 s on Kaggle's 4 CPUs (probe 2026-12-08), hence one seed while tuning. lr 0.0003 beat 0.001 slightly on a
+  # 25% sample (local check 2026-12-08).
   nn:
-    fixed: {lr: 0.001, batch_size: 1024, max_epochs: 60, patience: 5, tune_seeds: 1, refit_seeds: 3}
+    fixed: {lr: 0.0003, batch_size: 1024, max_epochs: 60, patience: 5, tune_seeds: 1, refit_seeds: 3}
     grid: {width: [256, 512], depth: [2, 3], dropout: [0.1, 0.3], weight_decay: [0.0001]}
 
 # Final models (K5, user accepted the K4 recommendation 2026-12-07): the method used for predictions per target.
