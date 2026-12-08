@@ -68,8 +68,10 @@ def wait(ref: str, poll: int = POLL_SECONDS) -> str:
     start = time.time()
     while time.time() - start < MAX_HOURS * 3600:
         time.sleep(poll)
-        st = kaggle("kernels", "status", ref, check=False).stdout.strip()
-        print(f"{(time.time() - start) / 60:5.0f} min  {st.split('status')[-1].strip()}", flush=True)
+        r = kaggle("kernels", "status", ref, check=False)
+        st = r.stdout.strip()
+        shown = st.split("status")[-1].strip() if st else f"(status check failed: {r.stderr.strip()[-200:]})"
+        print(f"{(time.time() - start) / 60:5.0f} min  {shown}", flush=True)
         if any(w in st.lower() for w in ("complete", "error", "cancel")):
             return st
     return "timed out waiting"
