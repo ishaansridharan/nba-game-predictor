@@ -31,7 +31,10 @@ All the details are in [reports/k5_summary.md](reports/k5_summary.md).
 - The average of a network and the model above beats that model on 7 of 8 targets, by 0.1-0.7%.
 - Total points is the exception.
 
-The details are in [reports/k6_summary.md](reports/k6_summary.md). Predictions still use the models above.
+The details are in [reports/k6_summary.md](reports/k6_summary.md).
+
+Since 2026-12-08, predictions use that average for every target except total points, which still uses ridge
+regression alone.
 
 ## How it works
 

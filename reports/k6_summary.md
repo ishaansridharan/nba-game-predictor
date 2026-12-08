@@ -57,11 +57,26 @@ Live 2026-27 so far (335 games, 8,801 player rows; models fit through 2022-23):
 - **Total:** the average did not help, so ridge regression stays.
 - **Running cost:** the networks add about 25 minutes to a training run on Kaggle (CPU). Prediction cost is negligible.
 
-## Not done (needs a decision)
+## Adopted (2026-12-08, user: "continue with recommendations")
 
-- The saved final models (`nba-predictor-models`) are still K5. Using the average for predictions needs two
-  things:
-  - a final-stage run that also fits and saves the networks;
-  - `src/predict/predict.py` support for averaged methods and the shared player network.
-- The networks' edge-of-grid choices were left alone. Widening the grid would mean tuning further on 2022-23, and
-  the walk-forward check already suggests the validation gains are partly luck.
+- **What predictions use:** the average of the network and the K5 model, for every target except total points (ridge
+  alone). See `final_methods` in `configs/models.yaml`.
+- **Final models:** fitted on 2013-14..2025-26 (`reports/k6_final.md`, 64 min on Kaggle) and published as
+  `nba-predictor-models`.
+- **Live 2026-27 games for these final models (335 games):**
+
+  | target | average | K5 |
+  |---|---|---|
+  | home win (log loss) | 0.623 | 0.626 |
+  | margin | 14.19 | 14.17 |
+  | player minutes | 6.71 | 6.65 |
+  | player points | 5.53 | 5.53 |
+  | player rebounds | 2.33 | 2.33 |
+  | player assists | 1.68 | 1.68 |
+  | player threes | 1.13 | 1.13 |
+
+  Minutes was worse on the live games in both runs. Watch it in `reports/k5_live_tracking.md`. If it stays worse,
+  set minutes back to LightGBM alone. That needs a config change only; the saved models already include it.
+- **First prediction run with these models:** `reports/predictions/20261208T172606Z.md`.
+- **Edge-of-grid choices:** the networks' choices at the edge of their ranges were left alone. Widening the grid would
+  mean tuning further on 2022-23, and the walk-forward check already suggests the validation gains are partly luck.
