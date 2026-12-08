@@ -77,11 +77,12 @@ def wait(ref: str, poll: int = POLL_SECONDS) -> str:
     return "timed out waiting"
 
 
-def collect_output(user: str, ref: str, out: str) -> str:
-    """Download a kernel's output files into `out`; returns its log text with the username masked."""
-    shutil.rmtree(out, ignore_errors=True)
-    os.makedirs(out)
-    kaggle("kernels", "output", ref, "-p", out, check=False)
+# What the notebooks' input checks say when Kaggle mounted an older version of a dataset than the one just uploaded.
+# Kaggle reports a new version "ready" before notebooks get it (seen 2026-12-08 with the code and upcoming datasets).
+STALE_INPUT = ("has the new version finished processing", "upcoming dataset is run", "models dataset was made at")
+
+
+def log_text(out: str) -> str:
     text = ""
     for p in glob.glob(os.path.join(out, "*.log")):
         raw = open(p).read()
@@ -89,7 +90,37 @@ def collect_output(user: str, ref: str, out: str) -> str:
             text += "".join(e.get("data", "") for e in json.loads(raw))
         except (ValueError, AttributeError):
             text += raw
-    text = text.replace(user, "<kaggle-user>")
+    return text
+
+
+def push_and_wait(user: str, folder: str, ref: str, poll: int = POLL_SECONDS, tries: int = 4,
+                  delay: int = 120) -> str:
+    """Push the notebook and wait for it. If it stopped because an input dataset was still the previous version,
+    push it again after `delay` seconds (at most `tries` runs)."""
+    for attempt in range(1, tries + 1):
+        print(kaggle("kernels", "push", "-p", folder).stdout.strip().replace(user, "<kaggle-user>"))
+        st = wait(ref, poll)
+        print(st.replace(user, "<kaggle-user>"))
+        if "error" not in st.lower():
+            return st
+        tmp = os.path.join(OUTPUT, "_failed_run")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        kaggle("kernels", "output", ref, "-p", tmp, check=False)
+        if not any(s in log_text(tmp) for s in STALE_INPUT) or attempt == tries:
+            return st
+        print(f"an input dataset was still the previous version (run {attempt} of {tries}): pushing again in "
+              f"{delay} s", flush=True)
+        time.sleep(delay)
+    return st
+
+
+def collect_output(user: str, ref: str, out: str) -> str:
+    """Download a kernel's output files into `out`; returns its log text with the username masked."""
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    kaggle("kernels", "output", ref, "-p", out, check=False)
+    text = log_text(out).replace(user, "<kaggle-user>")
     open(os.path.join(out, "run.log"), "w").write(text)
     if not glob.glob(os.path.join(out, "predictions_*.csv")) and "predict" in ref:
         raise SystemExit(f"the prediction notebook wrote no predictions; log:\n{text[-3000:]}")
@@ -102,13 +133,7 @@ def collect(user: str, ref: str, stage: str, tag: str = "k4") -> None:
     os.makedirs(out)
     kaggle("kernels", "output", ref, "-p", out, check=False)
     os.makedirs("reports", exist_ok=True)
-    text = ""
-    for p in glob.glob(os.path.join(out, "*.log")):
-        raw = open(p).read()
-        try:   # Kaggle logs are a JSON list of {"stream_name", "data"}
-            text += "".join(e.get("data", "") for e in json.loads(raw))
-        except (ValueError, AttributeError):
-            text += raw
+    text = log_text(out)
     open(f"reports/{tag}_{stage}.log", "w").write(text.replace(user, "<kaggle-user>"))
     for p in sorted(glob.glob(os.path.join(out, f"{tag}_{stage}*")) +
                     glob.glob(os.path.join(out, f"{tag}_choices.json")) +
@@ -140,8 +165,7 @@ def main():
         commit = uploaded_commit(a.stage, choices, a.frozen)
         prepare(user, {"STAGE": a.stage, "EXPECTED_COMMIT": commit, "TAG": a.tag, "ONLY": a.only,
                        "CHOICES": choices, "FROZEN": a.frozen})
-        print(kaggle("kernels", "push", "-p", FOLDER).stdout.strip().replace(user, "<kaggle-user>"))
-        print(wait(ref).replace(user, "<kaggle-user>"))
+        push_and_wait(user, FOLDER, ref)
     collect(user, ref, a.stage, a.tag)
 
 

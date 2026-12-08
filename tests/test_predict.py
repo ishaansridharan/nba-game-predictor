@@ -145,3 +145,29 @@ def test_tracking_uses_the_last_prediction_before_tip_off():
     s, done = score_games(pred, games)
     assert len(done) == 1 and done.margin_actual.iat[0] == 10
     assert s[s.method == "model"].set_index("target").loc["home_win", "accuracy"] == 1.0
+
+
+def test_push_is_repeated_only_while_an_input_dataset_is_stale(monkeypatch, tmp_path):
+    """Kaggle can mount the previous version of a just-uploaded dataset: the notebook's input check stops it, and
+    the push is repeated. Any other error is returned at once."""
+    import json as _json
+    from src.publish import kaggle_train as kt
+    logs = iter(["AssertionError: upcoming dataset is run A, expected B", "", "ZeroDivisionError"])
+    statuses = iter(["status ERROR", "status COMPLETE", "status ERROR"])
+    pushes = []
+
+    def fake_kaggle(*args, check=True):
+        if args[:2] == ("kernels", "push"):
+            pushes.append(args)
+        if args[:2] == ("kernels", "output"):
+            open(os.path.join(args[4], "run.log"), "w").write(_json.dumps([{"data": next(logs)}]))
+        return type("R", (), {"stdout": "", "stderr": ""})()
+
+    monkeypatch.setattr(kt, "kaggle", fake_kaggle)
+    monkeypatch.setattr(kt, "wait", lambda ref, poll: next(statuses))
+    monkeypatch.setattr(kt, "OUTPUT", str(tmp_path))
+    monkeypatch.setattr(kt.time, "sleep", lambda s: None)
+    assert "COMPLETE" in kt.push_and_wait("u", "folder", "u/k")
+    assert len(pushes) == 2
+    assert "ERROR" in kt.push_and_wait("u", "folder", "u/k")          # a real error: no second push
+    assert len(pushes) == 3

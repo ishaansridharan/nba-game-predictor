@@ -33,6 +33,7 @@ from src.predict.upcoming import availability, schedule_games, with_upcoming
 
 ET = ZoneInfo("America/New_York")
 LOCAL_MODELS = "data/kaggle_output/k6_final/models"
+MODELS_UPLOAD = "data/kaggle_upload/models"      # the models last published as nba-predictor-models
 UPCOMING_ROOT = "data/upcoming"
 REPORTS = "reports/predictions"
 GAME_INFO = ["game_id", "game_date", "game_datetime_et", "home_tricode", "away_tricode"]
@@ -84,7 +85,7 @@ def predict_local(folder: str) -> str:
 
 def predict_kaggle(folder: str, info: dict) -> str:
     from src.publish.kaggle_datasets import kaggle, publish_folder, username, wait_ready
-    from src.publish.kaggle_train import collect_output, prepare, uploaded_commit, wait
+    from src.publish.kaggle_train import collect_output, prepare, push_and_wait, uploaded_commit
     user = username()
     commit = uploaded_commit("predict")
     stage = os.path.join("data/kaggle_upload", "upcoming")
@@ -98,11 +99,11 @@ def predict_kaggle(folder: str, info: dict) -> str:
                    extra={"run_id": info["run_id"]})
     wait_ready(user, "nba-predictor-upcoming")
     kfolder = "data/kaggle_upload/predict"
-    prepare(user, {"EXPECTED_COMMIT": commit, "EXPECTED_RUN": info["run_id"]}, template="kaggle/predict",
-            folder=kfolder, notebook="predict.ipynb")
+    models_made_at = json.load(open(os.path.join(MODELS_UPLOAD, "models_manifest.json")))["made_at"]
+    prepare(user, {"EXPECTED_COMMIT": commit, "EXPECTED_RUN": info["run_id"], "EXPECTED_MODELS": models_made_at},
+            template="kaggle/predict", folder=kfolder, notebook="predict.ipynb")
     ref = f"{user}/nba-predictor-predict"
-    print(kaggle("kernels", "push", "-p", kfolder).stdout.strip().replace(user, "<kaggle-user>"))
-    print(wait(ref, poll=20).replace(user, "<kaggle-user>"))
+    push_and_wait(user, kfolder, ref, poll=20)
     out = os.path.join(folder, "pred")
     collect_output(user, ref, out)
     return out
