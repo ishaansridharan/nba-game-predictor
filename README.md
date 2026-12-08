@@ -23,8 +23,15 @@ The final models are trained on 2013-14 through 2025-26. The scores below are fo
 | Player assists | LightGBM | RMSE 1.68 | 1.78 |
 | Player minutes | LightGBM | RMSE 6.65 | 8.36 |
 
-All the details are in [reports/k5_summary.md](reports/k5_summary.md). Neural networks (phase K6) are being compared
-with these models. Their validation results are in [reports/k6_validate.md](reports/k6_validate.md).
+All the details are in [reports/k5_summary.md](reports/k5_summary.md).
+
+**Neural networks (phase K6):** the networks were compared with these models on 2023-24 to 2025-26.
+
+- On their own, they are about as good as the models above.
+- The average of a network and the model above beats that model on 7 of 8 targets, by 0.1-0.7%.
+- Total points is the exception.
+
+The details are in [reports/k6_summary.md](reports/k6_summary.md). Predictions still use the models above.
 
 ## How it works
 
