@@ -20,6 +20,7 @@ printed or written anywhere else. Tabular files are uploaded as they are (--keep
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -186,16 +187,38 @@ def check(user: str) -> None:
         print(kaggle("datasets", "files", ref, check=False).stdout.strip())
 
 
+def publish_models(user: str, run_dir: str, message: str) -> None:
+    """Publish a final-stage run's models/ as the private dataset nba-predictor-models (hard links in
+    data/kaggle_upload/models, so nothing is copied). Provenance: the training run's code and features commits."""
+    src = os.path.join(run_dir, "models")
+    man = json.load(open(os.path.join(src, "models_manifest.json")))
+    run = json.load(open(glob.glob(os.path.join(run_dir, "*_final_run.json"))[0]))
+    if man.get("player_frac"):
+        raise SystemExit("these models were fit on sampled player rows (smoke run): not publishing")
+    stage_dir = os.path.join("data/kaggle_upload", "models")
+    shutil.rmtree(stage_dir, ignore_errors=True)
+    os.makedirs(stage_dir)
+    for f in os.listdir(src):
+        os.link(os.path.join(src, f), os.path.join(stage_dir, f))
+    publish_folder(user, "nba-predictor-models", "NBA predictor models",
+                   "Fitted NBA game and player models of the nba-game-predictor project", stage_dir, message,
+                   extra={"trained_by_code_commit": run["code_commit"], "features_commit": run["features_commit"],
+                          "fit_seasons": man["fit_seasons"], "primary": man["primary"]})
+    wait_ready(user, "nba-predictor-models")
+    print("nba-predictor-models ready")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["stage", "upload", "check"])
+    ap.add_argument("step", choices=["stage", "upload", "check", "models"])
+    ap.add_argument("--run-dir", default="data/kaggle_output/k6_final", help="models: the final-stage output folder")
     ap.add_argument("-m", "--message", default="update")
     ap.add_argument("--only", choices=list(DATASETS), help="stage / upload just this dataset")
     a = ap.parse_args()
     user = username()
     only = [a.only] if a.only else list(DATASETS)
     {"stage": lambda: stage(user, only), "upload": lambda: upload(user, a.message, only),
-     "check": lambda: check(user)}[a.step]()
+     "check": lambda: check(user), "models": lambda: publish_models(user, a.run_dir, a.message)}[a.step]()
 
 
 if __name__ == "__main__":

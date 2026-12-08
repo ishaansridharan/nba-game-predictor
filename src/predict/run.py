@@ -32,7 +32,7 @@ from src.predict import injuries as inj
 from src.predict.upcoming import availability, schedule_games, with_upcoming
 
 ET = ZoneInfo("America/New_York")
-LOCAL_MODELS = "data/kaggle_output/k5_final/models"
+LOCAL_MODELS = "data/kaggle_output/k6_final/models"
 UPCOMING_ROOT = "data/upcoming"
 REPORTS = "reports/predictions"
 GAME_INFO = ["game_id", "game_date", "game_datetime_et", "home_tricode", "away_tricode"]

@@ -197,6 +197,32 @@ def test_k6_frozen_validate_tunes_only_networks_then_test_refits_them(tmp_path):
     nn_ll = tm[(tm.target == "home_win") & (tm.split == "test") & (tm.method == "nn")].log_loss.iat[0]
     assert 0.5 < nn_ll < 0.75
 
+    # final stage: saves the networks; predictions average the methods listed in final_methods
+    f = tmp_path / "f"
+    train.run("final", "data/processed", str(f), choices_path=str(v / "k6_choices.json"),
+              manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=cfg, tag="k6")
+    from src.predict.predict import load, predict
+    man, fitted = load(str(f / "models"))
+    assert man["primary"]["home_win"] == ["logistic", "nn"] and man["primary"]["total"] == "ridge"
+    assert man["models"]["player/pts"]["files"]["nn"] == "player_all_nn.joblib"
+    assert fitted[("player/pts", "nn")] is fitted[("player/reb", "nn")]          # loaded once
+    games = pd.read_parquet("data/processed/game_features.parquet", filters=[("season", "==", "2026-27")]).head(20)
+    players = pd.read_parquet("data/processed/player_features.parquet",
+                              filters=[("season", "==", "2026-27"), ("status", "==", "played")]).head(200)
+    players["status"] = "active"
+    g, pl = predict(man, fitted, games, players)
+    np.testing.assert_allclose(g.home_win, (g.home_win__logistic + g.home_win__nn) / 2)
+    np.testing.assert_allclose(g.total, g.total__ridge)
+    np.testing.assert_allclose(pl.pts, (pl.pts__lightgbm + pl.pts__nn) / 2)
+    nn_all = fitted[("player/pts", "nn")].predict(
+        players[man["models"]["player/pts"]["features"]].astype("float32").to_numpy())
+    np.testing.assert_allclose(pl.reb__nn, nn_all[:, man["models"]["player/reb"]["nn_output"]], rtol=1e-6)
+    bad = json.loads(json.dumps(cfg))
+    bad["final_methods"]["margin"] = ["ridge", "xgboost"]
+    with pytest.raises(SystemExit):
+        train.run("final", "data/processed", str(tmp_path / "y"), choices_path=str(v / "k6_choices.json"),
+                  manifest_path="configs/features_manifest.csv", player_frac=0.02, cfg=bad, tag="k6", only="game")
+
 
 def test_edge_warnings_flag_choices_at_the_end_of_the_range():
     w = train.edge_warnings({"C": [0.001, 0.01, 0.1], "objective": ["regression", "poisson"], "leaves": [31]},

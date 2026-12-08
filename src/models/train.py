@@ -19,7 +19,7 @@ K6 adds neural networks (src/models/nn.py; settings `nn` in configs/models.yaml)
 in test / final when the choices have them. `frozen` (validate only): a choices file whose logistic / ridge / LightGBM
 settings are refit as they are instead of re-tuned (K6 keeps the K5 settings and tunes only the networks), e.g.
     python -m src.models.train validate --tag k6 --frozen configs/k5_choices.json --out data/k6/validate
-"nn+k5" in the reports = the average of the network and the configs final_methods method (not tuned).
+"nn+k5" in the reports = the average of the network and the configs k5_methods method (not tuned).
 
 `only` = "game" or "player" runs one model. Game-model inputs per target: configs/models.yaml game.feature_view.
 
@@ -222,6 +222,12 @@ def run(stage: str, features_dir: str, out_dir: str, config_path: str = "configs
         result["frozen_from"] = os.path.basename(frozen_path) if frozen_path else None
         json.dump(result, open(os.path.join(out_dir, f"{tag}_choices.json"), "w"), indent=2)
     if stage == "final":
+        for key, entry in out.models.items():
+            target = key.split("/")[1]
+            wanted = cfg["final_methods"][target]
+            missing = [m for m in ([wanted] if isinstance(wanted, str) else wanted) if m not in entry["files"]]
+            if missing:
+                raise SystemExit(f"{key}: final_methods uses {missing}, which this run did not fit (choices file?)")
         fit_seasons = sp["train"] + sp["validation"] + sp["test"]
         json.dump({"made_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fit_seasons": fit_seasons,
                    "versions": versions(), "player_frac": player_frac, "primary": cfg["final_methods"],
@@ -325,7 +331,7 @@ def game_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, result,
             preds["lightgbm"] = L.predict(booster, Xev[split])
             if nnm is not None:
                 preds["nn"] = nnm.predict(Xev[split])
-                preds["nn+k5"] = blend(task, preds["nn"], preds[cfg["final_methods"][target]])
+                preds["nn+k5"] = blend(task, preds["nn"], preds[cfg["k5_methods"][target]])
             for n, p in preds.items():
                 out.rows.append({"model": "game", "target": target, "split": split, "method": n,
                                  **score(task, target, d, p, bins)})
@@ -492,7 +498,7 @@ def player_stage(stage, cfg, sp, seasons, features_dir, man, out, choices, resul
             preds["lightgbm"] = L.predict(booster, Xev[split])
             if nnm is not None:
                 preds["nn"] = nn_pred[split][:, j]
-                preds["nn+k5"] = blend("regression", preds["nn"], preds[cfg["final_methods"][target]])
+                preds["nn+k5"] = blend("regression", preds["nn"], preds[cfg["k5_methods"][target]])
             for n, pr in preds.items():
                 out.rows.append({"model": "player", "target": target, "split": split, "method": n,
                                  **metrics.regression(d[target], pr)})

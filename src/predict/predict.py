@@ -5,7 +5,9 @@
 Runs in the Kaggle image (kaggle/predict/predict.ipynb) or locally in .venv-kaggle (same versions).
 Inputs (written by src/predict/run.py): upcoming_games.parquet and upcoming_players.parquet, feature rows built
 with src.features.build for games not played yet. Every target is predicted by every saved method; the
-"primary" method per target (configs/models.yaml final_methods) gives the headline numbers.
+"primary" method per target (configs/models.yaml final_methods) gives the headline numbers; a list of methods there
+means the average of their predictions (K6: network + K5 model). The player network predicts every stat at once
+(one file, column `nn_output` of each player target).
 Players are predicted only when status == "active" (out players get no prediction).
 """
 from __future__ import annotations
@@ -25,11 +27,13 @@ from src.models.data import game_matrix, matrix
 def load(models_dir: str) -> tuple[dict, dict]:
     import joblib
     man = json.load(open(os.path.join(models_dir, "models_manifest.json")))
-    fitted = {}
+    fitted, by_file = {}, {}
     for key, entry in man["models"].items():
         for method, name in entry["files"].items():
-            path = os.path.join(models_dir, name)
-            fitted[(key, method)] = (lgb.Booster(model_file=path) if name.endswith(".txt") else joblib.load(path))
+            if name not in by_file:                     # the player network is shared by every player target
+                path = os.path.join(models_dir, name)
+                by_file[name] = lgb.Booster(model_file=path) if name.endswith(".txt") else joblib.load(path)
+            fitted[(key, method)] = by_file[name]
     return man, fitted
 
 
@@ -51,11 +55,20 @@ def predict(man: dict, fitted: dict, games: pd.DataFrame, players: pd.DataFrame)
         _check(df, entry["features"], key)
         X = game_matrix(df, entry["features"], entry["feature_view"])[1] if kind == "game" else \
             matrix(df, entry["features"])
+        out = g_out if kind == "game" else p_out
+        shared = {}
         for method in entry["files"]:
-            p = L.predict(fitted[(key, method)], X)
-            (g_out if kind == "game" else p_out)[f"{target}__{method}"] = np.asarray(p, float)
+            model = fitted[(key, method)]
+            if method == "nn" and kind == "player":
+                if id(model) not in shared:
+                    shared[id(model)] = model.predict(X)
+                p = shared[id(model)][:, entry["nn_output"]]
+            else:
+                p = L.predict(model, X)
+            out[f"{target}__{method}"] = np.asarray(p, float)
         primary = man["primary"][target]
-        (g_out if kind == "game" else p_out)[target] = (g_out if kind == "game" else p_out)[f"{target}__{primary}"]
+        methods = [primary] if isinstance(primary, str) else list(primary)
+        out[target] = out[[f"{target}__{m}" for m in methods]].mean(axis=1)
     return g_out, p_out
 
 

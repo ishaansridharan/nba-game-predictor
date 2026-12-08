@@ -55,10 +55,17 @@ player:
     fixed: {lr: 0.0003, batch_size: 1024, max_epochs: 60, patience: 5, tune_seeds: 1, refit_seeds: 3}
     grid: {width: [256, 512], depth: [2, 3], dropout: [0.1, 0.3], weight_decay: [0.0001]}
 
-# Final models (K5, user accepted the K4 recommendation 2026-12-07): the method used for predictions per target.
-# The final stage saves both methods of every target; this says which one the predictions use.
-final_methods: {home_win: logistic, margin: ridge, total: ridge, min: lightgbm, pts: lightgbm, reb: lightgbm,
-                ast: lightgbm, fg3m: lightgbm}
+# K5 final models (user accepted the K4 recommendation 2026-12-07). The K6 reports' "nn+k5" averages the network
+# with these.
+k5_methods: {home_win: logistic, margin: ridge, total: ridge, min: lightgbm, pts: lightgbm, reb: lightgbm,
+             ast: lightgbm, fg3m: lightgbm}
+
+# What predictions use, per target: one method, or a list of methods whose predictions are averaged. The final stage
+# saves every method it fits; this picks the headline numbers. K6 (2026-12-08, user: "continue with recommendations"
+# after the K6 checkpoint): network + K5 average wherever it beat K5 in every test season (reports/k6_summary.md);
+# total keeps ridge (the average did not help).
+final_methods: {home_win: [logistic, nn], margin: [ridge, nn], total: ridge, min: [lightgbm, nn],
+                pts: [lightgbm, nn], reb: [lightgbm, nn], ast: [lightgbm, nn], fg3m: [lightgbm, nn]}
 
 calibration_bins: 10
 seed: 0
@@ -74,4 +81,4 @@ threads: 4                                # Kaggle notebook CPUs (probe 2026-12-
 # refit on the training seasons, not re-tuned) and tunes only the networks on 2022-23; their choices go to
 # configs/k6_choices.json. The test stage refits everything on train + validation and scores 2023-24..2025-26 and
 # the live season, so the networks and the K5 models are compared on the same rows. "nn+k5" = the average of the
-# network and the K5 method of final_methods (not tuned).
+# network and the K5 method of k5_methods (not tuned).
