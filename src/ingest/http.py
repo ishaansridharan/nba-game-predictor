@@ -80,6 +80,15 @@ def validate(text: str, status_code: int | None) -> dict:
     raise NonRetryableError(f"error object: {text[:200]}")
 
 
+def empty_box_score(data: dict) -> bool:
+    """A V3 box score with no players on either team: nba.com has not published it yet (2026-12-08: the tracking box
+    score of a game played the night before came back empty twice). Never cached, so the next run asks again."""
+    box = next((v for k, v in data.items() if k.startswith("boxScore") and isinstance(v, dict)), None)
+    if box is None:
+        return False
+    return not any((box.get(side) or {}).get("players") for side in ("homeTeam", "awayTeam"))
+
+
 class Fetcher:
     def __init__(self, client: Callable[[str, dict, float], RawResponse] = nba_api_client, raw_dir: str = RAW_DIR,
                  sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic,
@@ -89,7 +98,7 @@ class Fetcher:
         self.min_interval, self.max_retries, self.backoff_base, self.timeout = \
             min_interval, max_retries, backoff_base, timeout
         self._last_call = None
-        self.stats = {"cached": 0, "fetched": 0, "failed": 0, "retries": 0}
+        self.stats = {"cached": 0, "fetched": 0, "failed": 0, "retries": 0, "empty": 0}
 
     def _pace(self):
         if self._last_call is not None:
@@ -131,6 +140,10 @@ class Fetcher:
             except Exception as e:  # network errors, timeouts, throttling, bad bodies: retry
                 last_error = f"{type(e).__name__}: {str(e)[:300]}"
                 continue
+            if empty_box_score(data):
+                self.stats["empty"] += 1
+                self._log_failure(endpoint, params, "empty box score (not published yet): not cached", attempt + 1)
+                return data
             os.makedirs(os.path.dirname(path), exist_ok=True)
             tmp = path + ".tmp"
             with open(tmp, "w") as fh:

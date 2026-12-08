@@ -63,7 +63,7 @@ def test_success_is_cached_and_second_call_skips_the_client(make, tmp_path):
     assert len(client.calls) == 1
     saved = json.load(open(cache_path("LeagueGameLog", {"season": "2024-25"}, str(tmp_path))))
     assert saved["params"] == {"season": "2024-25"} and saved["response"] == json.loads(GOOD)
-    assert f.stats == {"cached": 1, "fetched": 1, "failed": 0, "retries": 0}
+    assert f.stats == {"cached": 1, "fetched": 1, "failed": 0, "retries": 0, "empty": 0}
 
 
 def test_cache_survives_a_new_fetcher(make, tmp_path):
@@ -127,3 +127,16 @@ def test_cache_hits_are_not_paced(make):
 def test_v3_box_score_bodies_are_valid(make):
     f, _, _ = make(ok(text=json.dumps({"meta": {}, "boxScoreTraditional": {"gameId": "1"}})))
     assert "boxScoreTraditional" in f.fetch("BoxScoreTraditionalV3", {"game_id": "1"})
+
+
+def test_empty_v3_box_score_is_returned_but_not_cached(make, tmp_path):
+    empty = {"meta": {}, "boxScorePlayerTrack": {"gameId": "1", "homeTeam": {}, "awayTeam": {}}}
+    full = {"meta": {}, "boxScorePlayerTrack": {"gameId": "1", "homeTeam": {"players": [{"personId": 7}]},
+                                                 "awayTeam": {"players": [{"personId": 8}]}}}
+    f, client, _ = make(ok(text=json.dumps(empty)), ok(text=json.dumps(full)))
+    assert f.fetch("BoxScorePlayerTrackV3", {"game_id": "1"}) == empty
+    assert not f.is_cached("BoxScorePlayerTrackV3", {"game_id": "1"})
+    assert f.stats["empty"] == 1 and "not published yet" in open(tmp_path / "failures.jsonl").read()
+    assert f.fetch("BoxScorePlayerTrackV3", {"game_id": "1"}) == full          # the next run asks again
+    assert f.is_cached("BoxScorePlayerTrackV3", {"game_id": "1"})
+    assert len(client.calls) == 2
